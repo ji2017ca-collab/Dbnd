@@ -16,9 +16,10 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
   font-family:'Segoe UI',system-ui,Arial,sans-serif;font-size:11px;user-select:none}
 button,input,textarea,select{font:inherit;color:inherit}
 button{background:var(--panel3);border:1px solid var(--border);border-radius:3px;
-  padding:4px 8px;cursor:pointer;font-size:11px;transition:background .1s}
+  padding:4px 8px;cursor:pointer;font-size:11px;transition:background .1s;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px}
 button:hover{background:#424a58}
-button.active{background:var(--accent2);border-color:#2998ed}
+button.active{background:var(--accent2);border-color:#2998ed;color:#fff}
 input,textarea,select{background:#15181f;border:1px solid var(--border);border-radius:3px;
   padding:3px 5px;font-size:11px;width:100%;min-width:0}
 input:focus,textarea:focus,select:focus{outline:1px solid var(--accent);border-color:var(--accent)}
@@ -26,6 +27,10 @@ hr{border:0;border-top:1px solid var(--border);margin:3px 0}
 ::-webkit-scrollbar{width:8px;height:8px}
 ::-webkit-scrollbar-track{background:var(--panel)}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+
+.ico{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:middle}
+.ico-sm{width:11px;height:11px}
 
 #launcher{position:fixed;inset:0;z-index:100;background:linear-gradient(135deg,#0d1219,#1e2a38);
   display:flex;align-items:center;justify-content:center}
@@ -53,14 +58,16 @@ hr{border:0;border-top:1px solid var(--border);margin:3px 0}
 .mi .shortcut{color:var(--text-dim);font-size:10px}
 .mi.danger{color:#ff7b7b}
 
-.play-controls{display:flex;gap:1px;margin:0 8px;padding:0 6px;border-left:1px solid var(--border);
-  border-right:1px solid var(--border)}
-.pc-btn{background:transparent;border:1px solid transparent;padding:2px 8px;font-size:13px;
+.play-controls{display:flex;gap:2px;margin:0 8px;padding:0 6px;border-left:1px solid var(--border);
+  border-right:1px solid var(--border);align-items:center}
+.pc-btn{background:transparent;border:1px solid transparent;padding:3px 8px;
   line-height:1;border-radius:3px;color:var(--text);cursor:pointer}
 .pc-btn:hover{background:var(--panel3)}
-.pc-btn.active{color:var(--ok)}
+.pc-btn.play{color:var(--ok)}
+.pc-btn.active{color:var(--warn);background:var(--panel3)}
 .pc-btn.stop{color:#ff7b7b}
-.status-tag{font-size:10px;color:var(--text-dim);padding:0 8px;letter-spacing:.5px}
+.status-tag{font-size:10px;color:var(--text-dim);padding:0 8px;letter-spacing:.5px;
+  display:inline-flex;align-items:center;gap:5px}
 .status-tag.running{color:var(--ok)}
 .status-tag.paused{color:var(--warn)}
 
@@ -93,15 +100,17 @@ hr{border:0;border-top:1px solid var(--border);margin:3px 0}
 .tree-row:hover{background:var(--panel3)}
 .tree-row.selected{background:var(--accent2);color:#fff}
 .tree-row.hidden-obj{opacity:.4}
-.tree-icon{color:#5fb5ef;font-size:10px;width:12px;text-align:center}
+.tree-icon{color:#5fb5ef;width:14px;display:inline-flex;align-items:center;justify-content:center}
+.tree-row.selected .tree-icon{color:#fff}
 .tree-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tree-vis{font-size:9px;color:var(--text-dim);padding:0 2px;cursor:pointer}
+.tree-vis{color:var(--text-dim);padding:0 2px;cursor:pointer;display:inline-flex;align-items:center}
+.tree-row.selected .tree-vis{color:#fff}
 
 .prefab-row{display:flex;justify-content:space-between;align-items:center;padding:4px 8px;
   font-size:10px;cursor:pointer;border-bottom:1px solid var(--border)}
 .prefab-row:hover{background:var(--panel3)}
 .prefab-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.prefab-btn{background:transparent;border:0;padding:1px 4px;font-size:9px;cursor:pointer;color:var(--text-dim)}
+.prefab-btn{background:transparent;border:0;padding:2px 4px;cursor:pointer;color:var(--text-dim)}
 
 .panel-footer{padding:5px 8px;border-top:1px solid var(--border);font-size:10px;
   color:var(--text-dim);background:var(--panel2);flex-shrink:0}
@@ -115,6 +124,7 @@ hr{border:0;border-top:1px solid var(--border);margin:3px 0}
 #hud{top:8px;right:8px;display:none;gap:12px;background:#17202bcc;padding:6px 12px;
   border-radius:4px;font-size:12px;align-items:center;color:#fff}
 #hud.visible{display:flex}
+.hud-item{display:inline-flex;align-items:center;gap:5px}
 #minimap{position:absolute;bottom:12px;right:12px;border-radius:50%;border:2px solid var(--accent);
   background:#0a141ecc;display:none;pointer-events:none;z-index:3}
 #minimap.visible{display:block}
@@ -141,7 +151,7 @@ hr{border:0;border-top:1px solid var(--border);margin:3px 0}
   padding:0 4px 0 8px;gap:3px;flex-shrink:0;cursor:move;user-select:none;border-bottom:1px solid var(--border)}
 #consoleHead .title{font-size:10px;font-weight:600;color:var(--text-dim);
   letter-spacing:.5px;text-transform:uppercase;flex:1}
-#consoleHead .cbtn{background:transparent;border:0;padding:1px 5px;font-size:11px;
+#consoleHead .cbtn{background:transparent;border:0;padding:2px 5px;
   color:var(--text-dim);cursor:pointer;border-radius:2px;line-height:1}
 #consoleHead .cbtn:hover{background:var(--panel3);color:var(--text)}
 #consoleHead .cbtn.close:hover{background:var(--danger);color:#fff}
@@ -172,7 +182,7 @@ hr{border:0;border-top:1px solid var(--border);margin:3px 0}
   align-items:center;gap:5px;font-size:10px;font-weight:600;letter-spacing:.4px;
   color:#bfcbd8;text-transform:uppercase}
 .section-header:hover{background:var(--panel3)}
-.section-header .arrow{font-size:8px;transition:transform .15s;color:var(--text-dim)}
+.section-header .arrow{transition:transform .15s;color:var(--text-dim);display:inline-flex}
 .section-header.collapsed .arrow{transform:rotate(-90deg)}
 .section-body{padding:7px 8px;display:block}
 .section-body.collapsed{display:none}
@@ -253,11 +263,46 @@ hr{border:0;border-top:1px solid var(--border);margin:3px 0}
 </head>
 
 <body>
+<!-- SPRITE DE ICONOS SVG -->
+<svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><polyline points="21 3 21 8 16 8"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></symbol>
+  <symbol id="i-snap" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></symbol>
+  <symbol id="i-zone" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="4 3"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+  <symbol id="i-group" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="#ff5566" stroke="none"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#ffdd44" stroke="none"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></symbol>
+  <symbol id="i-chev-up" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></symbol>
+  <symbol id="i-chev-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+  <symbol id="i-chev-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+  <symbol id="i-chev-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></symbol>
+</svg>
+
 <div id="launcher">
   <div class="launch-card">
     <div class="launch-logo">THREE <span>3D</span> STUDIO</div>
     <p><b>ULTIMATE EDITION</b><br>Rendering AAA · Física · IA · Herramientas · Motor</p>
-    <button id="start">INICIAR PROGRAMA</button>
+    <button id="start"><svg class="ico"><use href="#i-play"/></svg> INICIAR PROGRAMA</button>
   </div>
 </div>
 
@@ -310,7 +355,7 @@ hr{border:0;border-top:1px solid var(--border);margin:3px 0}
         <div class="mi" data-act="spline-tool">Herramienta Spline</div>
         <hr>
         <div class="mi" data-act="navmesh-build">Construir NavMesh</div>
-        <div class="mi" data-act="spawn-enemy">Spawneár Enemigo</div>
+        <div class="mi" data-act="spawn-enemy">Spawnear Enemigo</div>
       </div>
     </div>
     <div class="menu">Ver
@@ -332,28 +377,28 @@ hr{border:0;border-top:1px solid var(--border);margin:3px 0}
     </div>
     <div class="spacer" style="flex:1"></div>
     <div class="play-controls">
-      <button class="pc-btn" id="playButton" title="Jugar (F5)">▶</button>
-      <button class="pc-btn" id="pauseButton" title="Pausar" style="display:none">⏸</button>
-      <button class="pc-btn stop" id="stopButton" title="Detener" style="display:none">■</button>
+      <button class="pc-btn play" id="playButton" title="Jugar (F5)"><svg class="ico"><use href="#i-play"/></svg></button>
+      <button class="pc-btn" id="pauseButton" title="Pausar" style="display:none"><svg class="ico"><use href="#i-pause"/></svg></button>
+      <button class="pc-btn stop" id="stopButton" title="Detener" style="display:none"><svg class="ico"><use href="#i-stop"/></svg></button>
     </div>
     <div class="spacer" style="flex:1"></div>
     <span id="status" class="status-tag">EDITOR</span>
   </header>
 
   <div id="toolrow">
-    <button class="tb-btn active" data-tool="translate" title="Mover (W)">✥ Mover</button>
-    <button class="tb-btn" data-tool="rotate" title="Rotar (E)">↻ Rotar</button>
-    <button class="tb-btn" data-tool="scale" title="Escalar (R)">⤢ Escalar</button>
+    <button class="tb-btn active" data-tool="translate" title="Mover (W)"><svg class="ico"><use href="#i-move"/></svg> Mover</button>
+    <button class="tb-btn" data-tool="rotate" title="Rotar (E)"><svg class="ico"><use href="#i-rotate"/></svg> Rotar</button>
+    <button class="tb-btn" data-tool="scale" title="Escalar (R)"><svg class="ico"><use href="#i-scale"/></svg> Escalar</button>
     <div class="tb-sep"></div>
-    <button class="tb-btn" id="snapBtn">⊞ Snap</button>
-    <button class="tb-btn" id="spaceBtn">◎ Mundo</button>
+    <button class="tb-btn" id="snapBtn"><svg class="ico"><use href="#i-snap"/></svg> Snap</button>
+    <button class="tb-btn" id="spaceBtn"><svg class="ico"><use href="#i-globe"/></svg> Mundo</button>
     <div class="tb-sep"></div>
-    <button class="tb-btn" id="importModel">📁 Modelo</button>
-    <button class="tb-btn" id="importTexture">🖼 Textura</button>
-    <button class="tb-btn" id="importSound">🔊 Sonido</button>
+    <button class="tb-btn" id="importModel"><svg class="ico"><use href="#i-cube"/></svg> Modelo</button>
+    <button class="tb-btn" id="importTexture"><svg class="ico"><use href="#i-image"/></svg> Textura</button>
+    <button class="tb-btn" id="importSound"><svg class="ico"><use href="#i-volume"/></svg> Sonido</button>
     <div class="tb-sep"></div>
-    <button class="tb-btn" id="scriptButton">📜 Scripts</button>
-    <button class="tb-btn" id="consoleToggleBtn">📋 Consola <span class="badge">0</span></button>
+    <button class="tb-btn" id="scriptButton"><svg class="ico"><use href="#i-code"/></svg> Scripts</button>
+    <button class="tb-btn" id="consoleToggleBtn"><svg class="ico"><use href="#i-terminal"/></svg> Consola <span class="badge">0</span></button>
   </div>
 
   <main id="workspace">
@@ -376,9 +421,9 @@ hr{border:0;border-top:1px solid var(--border);margin:3px 0}
     <section id="viewport">
       <div id="viewport-label" class="viewport-overlay">VISTA 3D · EDITOR</div>
       <div id="hud" class="viewport-overlay">
-        <span>❤ <span id="hudHealth">100</span></span>
-        <span>★ <span id="hudScore">0</span></span>
-        <span>⏱ <span id="hudTime">0s</span></span>
+        <span class="hud-item"><svg class="ico"><use href="#i-heart"/></svg><span id="hudHealth">100</span></span>
+        <span class="hud-item"><svg class="ico"><use href="#i-star"/></svg><span id="hudScore">0</span></span>
+        <span class="hud-item"><svg class="ico"><use href="#i-clock"/></svg><span id="hudTime">0s</span></span>
       </div>
       <div id="profilerOverlay"></div>
       <canvas id="minimap" width="130" height="130"></canvas>
@@ -389,8 +434,8 @@ hr{border:0;border-top:1px solid var(--border);margin:3px 0}
       </div>
       <div id="touchControls">
         <div class="touchGroup">
-          <span></span><button data-move="forward">▲</button><span></span>
-          <button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button>
+          <span></span><button data-move="forward"><svg class="ico"><use href="#i-chev-up"/></svg></button><span></span>
+          <button data-move="left"><svg class="ico"><use href="#i-chev-left"/></svg></button><button data-move="back"><svg class="ico"><use href="#i-chev-down"/></svg></button><button data-move="right"><svg class="ico"><use href="#i-chev-right"/></svg></button>
         </div>
         <div class="touchGroup">
           <button data-move="jump" style="grid-column:2">SALTO</button>
@@ -400,8 +445,8 @@ hr{border:0;border-top:1px solid var(--border);margin:3px 0}
       <div id="consoleWindow">
         <div id="consoleHead">
           <span class="title">CONSOLA</span>
-          <button class="cbtn" id="consoleMinBtn">–</button>
-          <button class="cbtn close" id="consoleCloseBtn">×</button>
+          <button class="cbtn" id="consoleMinBtn" title="Minimizar"><svg class="ico ico-sm"><use href="#i-minus"/></svg></button>
+          <button class="cbtn close" id="consoleCloseBtn" title="Cerrar"><svg class="ico ico-sm"><use href="#i-close"/></svg></button>
         </div>
         <div id="bottom-tabs">
           <div class="bot-tab active" data-btab="console">Consola <span class="count" id="consoleCount">0</span></div>
@@ -427,7 +472,7 @@ hr{border:0;border-top:1px solid var(--border);margin:3px 0}
       <div class="panel-body" id="inspector-panel"><div id="inspector-scroll"></div></div>
       <div class="panel-body hidden" id="world-panel">
         <div class="section">
-          <div class="section-header"><span class="arrow">▼</span>ILUMINACIÓN</div>
+          <div class="section-header"><span class="arrow"><svg class="ico ico-sm"><use href="#i-chev-down"/></svg></span>ILUMINACIÓN</div>
           <div class="section-body">
             <div class="field"><label>Hora del día</label><input type="range" id="dayTime" min="0" max="1" step="0.01" value="0.4"></div>
             <div class="field"><label>Ciclo automático</label><input type="checkbox" id="dayAuto"></div>
@@ -435,7 +480,7 @@ hr{border:0;border-top:1px solid var(--border);margin:3px 0}
           </div>
         </div>
         <div class="section">
-          <div class="section-header"><span class="arrow">▼</span>NIEBLA</div>
+          <div class="section-header"><span class="arrow"><svg class="ico ico-sm"><use href="#i-chev-down"/></svg></span>NIEBLA</div>
           <div class="section-body">
             <div class="field"><label>Color</label><input type="color" id="fogColor" value="#87a9c5"></div>
             <div class="field"><label>Inicio</label><input type="number" id="fogNear" value="45" step="1"></div>
@@ -457,7 +502,7 @@ hr{border:0;border-top:1px solid var(--border);margin:3px 0}
 <input type="file" id="audioInput" accept="audio/*">
 
 <div id="scriptModal">
-  <div id="scriptTop"><strong>EDITOR DE SCRIPTS</strong><button id="closeScripts">Cerrar</button></div>
+  <div id="scriptTop"><strong>EDITOR DE SCRIPTS</strong><button id="closeScripts"><svg class="ico ico-sm"><use href="#i-close"/></svg> Cerrar</button></div>
   <div id="scriptWorkspace">
     <aside id="scriptSide">
       <div class="panel-tabs"><div class="panel-tab active">Objetos</div></div>
@@ -486,8 +531,8 @@ hr{border:0;border-top:1px solid var(--border);margin:3px 0}
         <button id="createLink">Crear</button>
       </div>
       <div id="scriptBottom">
-        <button id="runScript">▶ Asignar y ejecutar</button>
-        <button id="clearObjectScript">Quitar script</button>
+        <button id="runScript"><svg class="ico ico-sm"><use href="#i-check"/></svg> Asignar script</button>
+        <button id="clearObjectScript"><svg class="ico ico-sm"><use href="#i-trash"/></svg> Quitar script</button>
       </div>
     </section>
   </div>
@@ -513,6 +558,81 @@ import Stats from 'stats.js';
 
 const $ = id => document.getElementById(id);
 const V3 = THREE.Vector3;
+const svgIcon = (id, sm = false) => `<svg class="ico${sm ? ' ico-sm' : ''}"><use href="#${id}"/></svg>`;
+
+// ═══════════════════════════════════════════════════════════
+// RASTREADOR DE RECURSOS DE SCRIPTS EN MODO JUEGO
+// (limpia listeners, timers, rAF y controles DOM al parar)
+// ═══════════════════════════════════════════════════════════
+const runtimeTrack = {
+  listeners: [],
+  intervals: [],
+  timeouts: [],
+  rafs: [],
+  domNodes: []
+};
+
+const _origWinAdd = window.addEventListener.bind(window);
+const _origWinRem = window.removeEventListener.bind(window);
+const _origDocAdd = document.addEventListener.bind(document);
+const _origDocRem = document.removeEventListener.bind(document);
+const _origSetInterval = window.setInterval.bind(window);
+const _origClearInterval = window.clearInterval.bind(window);
+const _origSetTimeout = window.setTimeout.bind(window);
+const _origClearTimeout = window.clearTimeout.bind(window);
+const _origRAF = window.requestAnimationFrame.bind(window);
+const _origCAF = window.cancelAnimationFrame.bind(window);
+let _engineRAFActive = false;
+
+window.addEventListener = function(type, fn, opts) {
+  if (isPlaying) runtimeTrack.listeners.push({ target: window, type, fn, opts });
+  return _origWinAdd(type, fn, opts);
+};
+window.removeEventListener = function(type, fn, opts) {
+  return _origWinRem(type, fn, opts);
+};
+document.addEventListener = function(type, fn, opts) {
+  if (isPlaying) runtimeTrack.listeners.push({ target: document, type, fn, opts });
+  return _origDocAdd(type, fn, opts);
+};
+document.removeEventListener = function(type, fn, opts) {
+  return _origDocRem(type, fn, opts);
+};
+window.setInterval = function(fn, ms, ...args) {
+  const id = _origSetInterval(fn, ms, ...args);
+  if (isPlaying) runtimeTrack.intervals.push(id);
+  return id;
+};
+window.setTimeout = function(fn, ms, ...args) {
+  const id = _origSetTimeout(fn, ms, ...args);
+  if (isPlaying) runtimeTrack.timeouts.push(id);
+  return id;
+};
+window.requestAnimationFrame = function(fn) {
+  const id = _origRAF(fn);
+  if (isPlaying && !_engineRAFActive) runtimeTrack.rafs.push(id);
+  return id;
+};
+
+function clearRuntimeResources() {
+  for (const l of runtimeTrack.listeners) {
+    try {
+      if (l.target === window) _origWinRem(l.type, l.fn, l.opts);
+      else _origDocRem(l.type, l.fn, l.opts);
+    } catch(e) {}
+  }
+  runtimeTrack.listeners = [];
+  for (const id of runtimeTrack.intervals) _origClearInterval(id);
+  runtimeTrack.intervals = [];
+  for (const id of runtimeTrack.timeouts) _origClearTimeout(id);
+  runtimeTrack.timeouts = [];
+  for (const id of runtimeTrack.rafs) _origCAF(id);
+  runtimeTrack.rafs = [];
+  for (const node of runtimeTrack.domNodes) {
+    try { node.remove(); } catch(e) {}
+  }
+  runtimeTrack.domNodes = [];
+}
 
 // ═══════════════════════════════════════════════════════════
 // STATE GLOBAL
@@ -541,6 +661,8 @@ let selectedDecal = null, decals = [];
 let navGrid = null, enemies = [];
 let terrainMesh = null, foliageInstances = null;
 let splinePoints = [], splineObj = null;
+let viewportInitialChildren = new Set();
+let bodyInitialChildren = new Set();
 let world = { timeOfDay: 0.4, dayAuto: false, bloom: 0.35, vignette: 0.5, quality: 'medium' };
 let P1 = { ssr: false, ssrOpacity: 0.5, ssrMaxDist: 100, ssao: true, smaa: true,
            motionBlur: false, mbDamp: 0.92, culling: true, decals: true,
@@ -685,8 +807,8 @@ function initialize() {
   createPrimitive('cube');
   createLight('point');
   snapshot();
-  logSys('🚀 THREE 3D STUDIO ULTIMATE cargado');
-  logSys('   Pestañas: Render · Física · IA · Tools · Motor');
+  logSys('THREE 3D STUDIO ULTIMATE cargado');
+  logSys('Pestañas: Render · Física · IA · Tools · Motor');
   animate(0);
 }
 
@@ -813,8 +935,9 @@ function duplicateSelected() {
   copy.name = o.name + '_Copia';
   copy.position.x += 2;
   copy.userData = { ...o.userData };
+  delete copy.userData.update;
+  delete copy.userData.events;
   if (o.userData.physics) copy.userData.physics = { ...o.userData.physics, velocity:new V3() };
-  if (o.userData.events) copy.userData.events = { ...o.userData.events };
   copy.traverse(c => { if (c.isMesh && c.material) c.material = c.material.clone(); });
   scene.add(copy);
   registerObject(copy);
@@ -836,13 +959,17 @@ function renderOutliner() {
     row.className = 'tree-row' + (o === selected?' selected':'') + (o.visible?'':' hidden-obj');
     const icon = document.createElement('span');
     icon.className = 'tree-icon';
-    icon.textContent = o.userData.isLight?'☀':o.userData.isTrigger?'⬚':o.userData.isPostVolume?'◨':o.isGroup?'▱':'◇';
+    const iconId = o.userData.isLight ? 'i-sun'
+      : o.userData.isTrigger ? 'i-zone'
+      : o.userData.isPostVolume ? 'i-layers'
+      : o.isGroup ? 'i-group' : 'i-cube';
+    icon.innerHTML = svgIcon(iconId, true);
     const name = document.createElement('span');
     name.className = 'tree-name';
     name.textContent = o.name;
     const vis = document.createElement('span');
     vis.className = 'tree-vis';
-    vis.textContent = o.visible?'👁':'⊘';
+    vis.innerHTML = svgIcon(o.visible ? 'i-eye' : 'i-eye-off', true);
     vis.onclick = e => { e.stopPropagation(); o.visible = !o.visible; renderOutliner(); snapshot(); };
     row.append(icon, name, vis);
     row.onclick = () => selectObject(o);
@@ -881,13 +1008,13 @@ function buildInspector() {
   const mat = mesh?.material;
   const phys = o.userData.physics || { enabled:false, mass:1, useGravity:true };
 
-  let html = `<div class="section"><div class="section-header"><span class="arrow">▼</span>OBJETO</div>
+  let html = `<div class="section"><div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>OBJETO</div>
     <div class="section-body">
       <div class="field"><label>Nombre</label><input id="objName" value="${escapeHTML(o.name)}"></div>
       <div class="field"><label>Visible</label><input type="checkbox" id="objVisible" ${o.visible?'checked':''}></div>
     </div></div>`;
 
-  html += `<div class="section"><div class="section-header"><span class="arrow">▼</span>TRANSFORM</div>
+  html += `<div class="section"><div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>TRANSFORM</div>
     <div class="section-body">
       <div class="axis-label"><span class="x">X</span><span class="y">Y</span><span class="z">Z</span></div>
       <div class="axis">
@@ -908,7 +1035,7 @@ function buildInspector() {
     </div></div>`;
 
   if (mat && !o.userData.isLight) {
-    html += `<div class="section"><div class="section-header"><span class="arrow">▼</span>MATERIAL</div>
+    html += `<div class="section"><div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>MATERIAL</div>
       <div class="section-body">
         <div class="field"><label>Color</label><input type="color" id="matColor" value="#${mat.color.getHexString()}"></div>
         <div class="field"><label>Rugosidad</label><input type="range" id="rough" min="0" max="1" step=".01" value="${mat.roughness??0.5}"></div>
@@ -917,7 +1044,7 @@ function buildInspector() {
   }
 
   if (!o.userData.isTrigger && !o.userData.isLight) {
-    html += `<div class="section"><div class="section-header"><span class="arrow">▼</span>FÍSICA</div>
+    html += `<div class="section"><div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>FÍSICA</div>
       <div class="section-body">
         <div class="field"><label>Cuerpo físico</label><input type="checkbox" id="physics" ${phys.enabled?'checked':''}></div>
         <div class="field"><label>Gravedad</label><input type="checkbox" id="gravity" ${phys.useGravity?'checked':''}></div>
@@ -927,7 +1054,7 @@ function buildInspector() {
 
   if (o.userData.isPostVolume) {
     const ps = o.userData.postSettings;
-    html += `<div class="section"><div class="section-header"><span class="arrow">▼</span>POST-VOLUME</div>
+    html += `<div class="section"><div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>POST-VOLUME</div>
       <div class="section-body">
         <div class="field"><label>Bloom</label><input type="range" id="pvBloom" min="0" max="2" step="0.05" value="${ps.bloom}"></div>
         <div class="field"><label>Viñeta</label><input type="range" id="pvVig" min="0" max="1" step="0.05" value="${ps.vignette}"></div>
@@ -937,7 +1064,7 @@ function buildInspector() {
       </div></div>`;
   }
 
-  html += `<div class="section"><div class="section-header"><span class="arrow">▼</span>ACCIONES</div>
+  html += `<div class="section"><div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>ACCIONES</div>
     <div class="section-body">
       <button class="full" id="duplicateBtn">Duplicar</button>
       <button class="full danger" id="deleteBtn">Eliminar</button>
@@ -1218,7 +1345,7 @@ function toggleSnap() {
 function toggleSpace() {
   localSpace = !localSpace;
   transform.setSpace(localSpace?'local':'world');
-  $('spaceBtn').textContent = localSpace?'◉ Local':'◎ Mundo';
+  $('spaceBtn').innerHTML = `${svgIcon('i-globe')} ${localSpace?'Local':'Mundo'}`;
 }
 
 function focusSelected() {
@@ -1687,15 +1814,11 @@ function restoreScene(data) {
     if (d.postSettings) o.userData.postSettings = d.postSettings;
     if (d.script) {
       try {
-        const fn = new Function('engine','object','THREE', d.script);
-        fn(getScriptEngine(0), o, THREE);
+        o.userData.compiledScript = new Function('engine','object','THREE', d.script);
         o.userData.scriptSource = d.script;
       } catch(e) { logErr('Restore script: ' + e.message); }
     }
   });
-  if (data.player >= 0 && objects[data.player]) {
-    try { getScriptEngine(0).setPlayer(objects[data.player]); } catch(e) {}
-  }
   if (data.world) Object.assign(world, data.world);
   if (data.camera) { camera.position.fromArray(data.camera.p); controls.target.fromArray(data.camera.t); controls.update(); }
   renderOutliner(); buildInspector(); renderScriptOutliner();
@@ -1783,8 +1906,7 @@ function spawnPrefab(name) {
   scene.add(mesh); registerObject(mesh); selectObject(mesh);
   if (p.script) {
     try {
-      const fn = new Function('engine','object','THREE', p.script);
-      fn(getScriptEngine(0), mesh, THREE);
+      mesh.userData.compiledScript = new Function('engine','object','THREE', p.script);
       mesh.userData.scriptSource = p.script;
     } catch(e) { logErr('Script prefab: ' + e.message); }
   }
@@ -1804,8 +1926,8 @@ function renderPrefabs() {
     const row = document.createElement('div');
     row.className = 'prefab-row';
     row.innerHTML = `<span class="prefab-name">${escapeHTML(name)}</span>
-      <button class="prefab-btn" data-act="spawn">+</button>
-      <button class="prefab-btn" data-act="del">×</button>`;
+      <button class="prefab-btn" data-act="spawn" title="Instanciar">${svgIcon('i-plus', true)}</button>
+      <button class="prefab-btn" data-act="del" title="Eliminar">${svgIcon('i-close', true)}</button>`;
     row.querySelector('[data-act="spawn"]').onclick = e => { e.stopPropagation(); spawnPrefab(name); };
     row.querySelector('[data-act="del"]').onclick = e => {
       e.stopPropagation();
@@ -1874,6 +1996,7 @@ function loadTexture(event) {
 function getScriptEngine(dt = 0) {
   return {
     THREE, scene, camera, objects,
+    viewport: $('viewport'),
     get isPlaying() { return isPlaying; },
     deltaTime: dt, time: elapsedTime,
     input: keys,
@@ -2046,7 +2169,6 @@ function loadScriptTemplate() {
   if (type === 'enemy') src = `// Enemigo perseguidor
 object.userData.isEnemy = true;
 object.userData.update = function(dt, time, engine) {
-  if (!engine.input || !object.userData.target) return;
   const target = engine.objects.find(o => o.userData.isPlayer);
   if (!target) return;
   const dx = target.position.x - this.position.x;
@@ -2069,20 +2191,22 @@ function runScript() {
   const src = $('scriptEditor').value;
   try {
     const fn = new Function('engine','object','THREE', src);
-    const result = fn(getScriptEngine(0), scriptTarget, THREE);
-    if (typeof result === 'function') scriptTarget.userData.update = result;
+    scriptTarget.userData.compiledScript = fn;
     scriptTarget.userData.scriptSource = src;
-    logSys('Script asignado a ' + scriptTarget.name);
+    delete scriptTarget.userData.update;
+    delete scriptTarget.userData.events;
+    logSys('Script asignado a ' + scriptTarget.name + ' (se ejecutará al pulsar Play)');
     renderScriptOutliner();
     snapshot();
   } catch(err) {
-    logErr('ERROR en ' + scriptTarget.name + ': ' + err.message);
+    logErr('ERROR de sintaxis en ' + scriptTarget.name + ': ' + err.message);
   }
 }
 
 function clearObjectScript() {
   if (!scriptTarget) return;
   delete scriptTarget.userData.scriptSource;
+  delete scriptTarget.userData.compiledScript;
   delete scriptTarget.userData.update;
   delete scriptTarget.userData.events;
   $('scriptEditor').value = '';
@@ -2102,9 +2226,62 @@ function createScriptLink() {
 // ═══════════════════════════════════════════════════════════
 // PLAY / STOP
 // ═══════════════════════════════════════════════════════════
+function initPlayScripts() {
+  const engine = getScriptEngine(0);
+  for (const o of objects) {
+    o.userData.playSnapshot = {
+      pos: o.position.clone(),
+      rot: o.rotation.clone(),
+      scale: o.scale.clone()
+    };
+    delete o.userData.update;
+    delete o.userData.events;
+    if (typeof o.userData.compiledScript === 'function') {
+      try {
+        const res = o.userData.compiledScript(engine, o, THREE);
+        if (typeof res === 'function') o.userData.update = res;
+      } catch(err) {
+        logErr('Error al iniciar script de ' + o.name + ': ' + err.message);
+      }
+    }
+  }
+}
+
+function cleanupPlayScripts() {
+  for (const o of objects) {
+    delete o.userData.update;
+    delete o.userData.events;
+    if (o.userData.playSnapshot) {
+      o.position.copy(o.userData.playSnapshot.pos);
+      o.rotation.copy(o.userData.playSnapshot.rot);
+      o.scale.copy(o.userData.playSnapshot.scale);
+      delete o.userData.playSnapshot;
+    }
+    if (o.userData.isPlayer) {
+      delete o.userData.isPlayer;
+      if (player === o) player = null;
+    }
+  }
+  // Eliminar cualquier elemento DOM creado dinámicamente por scripts durante el juego
+  const vp = $('viewport');
+  for (const child of [...vp.children]) {
+    if (!viewportInitialChildren.has(child)) {
+      try { child.remove(); } catch(e) {}
+    }
+  }
+  for (const child of [...document.body.children]) {
+    if (!bodyInitialChildren.has(child)) {
+      try { child.remove(); } catch(e) {}
+    }
+  }
+  clearRuntimeResources();
+}
+
 function startGame() {
   if (isPlaying) return;
   editorCamState = { pos: camera.position.clone(), target: controls.target.clone() };
+  viewportInitialChildren = new Set($('viewport').children);
+  bodyInitialChildren = new Set(document.body.children);
   isPlaying = true; isPaused = false;
   gameTime = 0; gameHealth = 100; gameScore = 0;
   $('hudHealth').textContent = 100;
@@ -2113,10 +2290,11 @@ function startGame() {
   controls.enabled = false;
   transform.detach();
   transform.enabled = false;
+  initPlayScripts();
   $('playButton').style.display = 'none';
-  $('pauseButton').style.display = 'inline-block';
-  $('stopButton').style.display = 'inline-block';
-  $('status').textContent = '▶ EJECUTANDO';
+  $('pauseButton').style.display = 'inline-flex';
+  $('stopButton').style.display = 'inline-flex';
+  $('status').innerHTML = `${svgIcon('i-play', true)} EJECUTANDO`;
   $('status').className = 'status-tag running';
   $('viewport-label').textContent = 'MODO JUEGO';
   $('viewport-label').classList.add('playing');
@@ -2140,7 +2318,9 @@ function togglePause() {
   if (!isPlaying) return;
   isPaused = !isPaused;
   $('pauseButton').classList.toggle('active', isPaused);
-  $('status').textContent = isPaused?'⏸ PAUSADO':'▶ EJECUTANDO';
+  $('status').innerHTML = isPaused
+    ? `${svgIcon('i-pause', true)} PAUSADO`
+    : `${svgIcon('i-play', true)} EJECUTANDO`;
   if (isPaused) document.exitPointerLock?.();
 }
 
@@ -2151,6 +2331,11 @@ function stopGame() {
     player.visible = player.userData.visibleBeforePlay;
     delete player.userData.visibleBeforePlay;
   }
+  cleanupPlayScripts();
+  keys = {};
+  touchKeys = {};
+  isSprinting = false;
+  isCrouching = false;
   controls.enabled = true;
   transform.enabled = true;
   if (editorCamState) {
@@ -2159,8 +2344,9 @@ function stopGame() {
     controls.update();
   }
   document.exitPointerLock?.();
-  $('playButton').style.display = 'inline-block';
+  $('playButton').style.display = 'inline-flex';
   $('pauseButton').style.display = 'none';
+  $('pauseButton').classList.remove('active');
   $('stopButton').style.display = 'none';
   $('status').textContent = 'EDITOR';
   $('status').className = 'status-tag';
@@ -2172,9 +2358,9 @@ function stopGame() {
   $('rightpanel').style.display = 'flex';
   $('dialogBox').classList.remove('visible');
   dialogOpen = false;
-  touchKeys = {};
   objects.forEach(o => o.traverse(c => { if (c.userData.isEditorHelper) c.visible = true; }));
   if (selected) transform.attach(selected);
+  updateInspectorValues();
   logSys('Juego detenido');
 }
 
@@ -2184,7 +2370,9 @@ function stopGame() {
 let lastTime = 0;
 
 function animate(timestamp) {
-  animationFrame = requestAnimationFrame(animate);
+  _engineRAFActive = true;
+  animationFrame = _origRAF(animate);
+  _engineRAFActive = false;
   if (!renderer) return;
   const dt = Math.min((timestamp - lastTime)/1000 || 0, 0.05);
   lastTime = timestamp;
@@ -2213,6 +2401,7 @@ function animate(timestamp) {
 }
 
 function runFrame(dt) {
+  if (!isPlaying || isPaused) return;
   gameTime += dt;
   physicsUpdate(dt);
   playerUpdate(dt);
@@ -2224,6 +2413,7 @@ function runFrame(dt) {
 
   const engine = getScriptEngine(dt);
   for (const o of objects) {
+    if (!isPlaying || isPaused) break;
     if (typeof o.userData.update === 'function') {
       try { o.userData.update.call(o, dt, elapsedTime, engine); }
       catch(e) { logErr('Error script ' + o.name + ': ' + e.message); }
@@ -2290,7 +2480,7 @@ function resize() {
 
 function exitProgram() {
   stopGame();
-  if (animationFrame) cancelAnimationFrame(animationFrame);
+  if (animationFrame) _origCAF(animationFrame);
   if (renderer) { renderer.dispose(); renderer.domElement.remove(); }
   $('app').style.display = 'none';
   $('launcher').style.display = 'flex';
@@ -2356,7 +2546,7 @@ function buildRenderPanel() {
   const p = $('render-panel');
   p.innerHTML = `
     <div class="section">
-      <div class="section-header"><span class="arrow">▼</span>CALIDAD GLOBAL</div>
+      <div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>CALIDAD GLOBAL</div>
       <div class="section-body">
         <div class="field"><label>Preset</label>
           <select id="rQuality" style="width:120px">
@@ -2369,7 +2559,7 @@ function buildRenderPanel() {
       </div>
     </div>
     <div class="section">
-      <div class="section-header"><span class="arrow">▼</span>EFECTOS</div>
+      <div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>EFECTOS</div>
       <div class="section-body">
         <div class="field"><label>SSR (reflejos)</label><input type="checkbox" id="rSSR"></div>
         <div class="field"><label>SSAO</label><input type="checkbox" id="rSSAO" checked></div>
@@ -2380,7 +2570,7 @@ function buildRenderPanel() {
       </div>
     </div>
     <div class="section">
-      <div class="section-header"><span class="arrow">▼</span>HERRAMIENTAS</div>
+      <div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>HERRAMIENTAS</div>
       <div class="section-body">
         <div class="field"><label>Decals activos</label><input type="checkbox" id="rDecals" checked></div>
         <div class="field"><label>Culling frustum</label><input type="checkbox" id="rCull" checked></div>
@@ -2394,7 +2584,7 @@ function buildRenderPanel() {
       </div>
     </div>
     <div class="section">
-      <div class="section-header"><span class="arrow">▼</span>STATS</div>
+      <div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>STATS</div>
       <div class="section-body" id="rStats" style="font-family:Consolas,monospace;font-size:10px;color:#29d0ff;line-height:1.6">--</div>
     </div>
   `;
@@ -2427,12 +2617,11 @@ function applyQuality(level) {
   afterimagePass.enabled = P1.motionBlur;
   const pr = level === 'low' ? 1 : level === 'medium' ? 1.5 : 2;
   renderer.setPixelRatio(Math.min(devicePixelRatio, pr));
-  // Sync UI
   if ($('rSSR')) $('rSSR').checked = P1.ssr;
   if ($('rSSAO')) $('rSSAO').checked = P1.ssao;
   if ($('rSMAA')) $('rSMAA').checked = P1.smaa;
   if ($('rMB')) $('rMB').checked = P1.motionBlur;
-  logSys('🎚️ Calidad: ' + level.toUpperCase());
+  logSys('Calidad: ' + level.toUpperCase());
 }
 
 // Decals
@@ -2473,7 +2662,6 @@ function placeDecal(e) {
   if (!hit.object.isMesh) return;
   const type = e.shiftKey ? 'blood' : 'bullet';
   const tex = _decalTextures[type];
-  const normal = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
   const size = 0.8 + Math.random() * 0.4;
   const rot = new THREE.Euler(Math.random()*Math.PI, Math.random()*Math.PI, Math.random()*Math.PI);
   try {
@@ -2509,7 +2697,7 @@ function createLODFor(target) {
   const idx = objects.indexOf(target);
   if (idx >= 0) objects[idx] = lod; else objects.push(lod);
   renderOutliner();
-  logSys('🪜 LOD creado para: ' + target.name);
+  logSys('LOD creado para: ' + target.name);
 }
 
 function p1SimplifyGeom(geom, factor) {
@@ -2541,7 +2729,7 @@ function createPostVolume(w=8, h=5, d=8) {
   scene.add(g);
   objects.push(g);
   renderOutliner();
-  logSys('🎨 Post-Volume creado: ' + g.name);
+  logSys('Post-Volume creado: ' + g.name);
   return g;
 }
 
@@ -2595,7 +2783,7 @@ function updateCulling() {
 }
 
 // ═══════════════════════════════════════════════════════════
-// ═══ PACK 2: FÍSICA AVANZADA (Rapier-like simplified) ═══
+// ═══ PACK 2: FÍSICA AVANZADA ═══
 // ═══════════════════════════════════════════════════════════
 let physicsWorld = { gravity: -9.81, bodies: [] };
 
@@ -2603,7 +2791,7 @@ function buildPhysicsPanel() {
   const p = $('physics-panel');
   p.innerHTML = `
     <div class="section">
-      <div class="section-header"><span class="arrow">▼</span>SIMULACIÓN</div>
+      <div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>SIMULACIÓN</div>
       <div class="section-body">
         <div class="field"><label>Gravedad</label><input type="number" id="phGrav" value="-9.81" step="0.1"></div>
         <div class="field"><label>Sub-steps</label><input type="number" id="phSteps" value="2" min="1" max="8"></div>
@@ -2612,7 +2800,7 @@ function buildPhysicsPanel() {
       </div>
     </div>
     <div class="section">
-      <div class="section-header"><span class="arrow">▼</span>ACCIONES</div>
+      <div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>ACCIONES</div>
       <div class="section-body">
         <button class="full" id="phSpawnBoxes">Soltar 10 cajas</button>
         <button class="full" id="phClearBodies">Limpiar cuerpos</button>
@@ -2621,7 +2809,7 @@ function buildPhysicsPanel() {
       </div>
     </div>
     <div class="section">
-      <div class="section-header"><span class="arrow">▼</span>INFO</div>
+      <div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>INFO</div>
       <div class="section-body" style="font-size:10px;color:var(--text-dim);line-height:1.5">
         Cuerpos activos: <span id="phCount">0</span><br>
         Los cuerpos con física activada caen con gravedad y rebotan.
@@ -2652,7 +2840,7 @@ function spawnPhysicsBoxes() {
     };
     box.material.color.setHSL(Math.random(), 0.7, 0.5);
   }
-  logSys('📦 10 cajas físicas soltadas');
+  logSys('10 cajas físicas soltadas');
 }
 
 function createRagdoll() {
@@ -2675,7 +2863,7 @@ function createRagdoll() {
   scene.add(body);
   registerObject(body);
   selectObject(body);
-  logSys('🦴 Ragdoll creado');
+  logSys('Ragdoll creado');
 }
 
 function fractureObject(obj) {
@@ -2700,7 +2888,7 @@ function fractureObject(obj) {
   selected = null;
   transform.detach();
   renderOutliner();
-  logSys('💥 Fracturado: ' + obj.name);
+  logSys('Fracturado: ' + obj.name);
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -2710,7 +2898,7 @@ function buildAIPanel() {
   const p = $('ai-panel');
   p.innerHTML = `
     <div class="section">
-      <div class="section-header"><span class="arrow">▼</span>NAVMESH</div>
+      <div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>NAVMESH</div>
       <div class="section-body">
         <div class="field"><label>Tamaño grid</label><input type="number" id="aiGridSize" value="40"></div>
         <div class="field"><label>Celda</label><input type="number" id="aiGridCell" value="1" step="0.5"></div>
@@ -2719,17 +2907,17 @@ function buildAIPanel() {
       </div>
     </div>
     <div class="section">
-      <div class="section-header"><span class="arrow">▼</span>ENEMIGOS</div>
+      <div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>ENEMIGOS</div>
       <div class="section-body">
-        <button class="full" id="aiSpawn">Spawneár 1 enemigo</button>
-        <button class="full" id="aiSpawn5">Spawneár oleada (5)</button>
+        <button class="full" id="aiSpawn">Spawnear 1 enemigo</button>
+        <button class="full" id="aiSpawn5">Spawnear oleada (5)</button>
         <button class="full danger" id="aiClear">Eliminar todos</button>
       </div>
     </div>
     <div class="section">
-      <div class="section-header"><span class="arrow">▼</span>INFO</div>
+      <div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>INFO</div>
       <div class="section-body" style="font-size:10px;color:var(--text-dim);line-height:1.5">
-        Los enemigos usan A* para rodean obstáculos y perseguir al jugador.<br>
+        Los enemigos usan A* para rodear obstáculos y perseguir al jugador.<br>
         Enemigos activos: <span id="aiCount">0</span>
       </div>
     </div>
@@ -2754,7 +2942,6 @@ function buildNavMesh() {
     blocked: new Set(),
     visual: null
   };
-  // Marcar obstáculos
   const half = size / 2;
   for (const o of objects) {
     if (o.userData.isGround || o.userData.isTrigger || o.userData.isLight || o.userData.isPostVolume) continue;
@@ -2769,10 +2956,8 @@ function buildNavMesh() {
       }
     }
   }
-  // Visual
   if (!navGrid.visual) {
     const geo = new THREE.BufferGeometry();
-    const verts = [];
     const free = [];
     for (let x = 0; x < navGrid.dim; x++) {
       for (let z = 0; z < navGrid.dim; z++) {
@@ -2782,9 +2967,7 @@ function buildNavMesh() {
       }
     }
     const positions = [];
-    free.forEach(f => {
-      positions.push(f.wx, 0.05, f.wz);
-    });
+    free.forEach(f => { positions.push(f.wx, 0.05, f.wz); });
     geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
     const mat = new THREE.PointsMaterial({ color: 0x00ff88, size: 0.3, transparent: true, opacity: 0.4 });
     navGrid.visual = new THREE.Points(geo, mat);
@@ -2792,14 +2975,13 @@ function buildNavMesh() {
     scene.add(navGrid.visual);
   }
   $('aiCount').textContent = enemies.length;
-  logSys('🗺️ NavMesh construido: ' + (navGrid.dim * navGrid.dim - navGrid.blocked.size) + ' celdas libres');
+  logSys('NavMesh construido: ' + (navGrid.dim * navGrid.dim - navGrid.blocked.size) + ' celdas libres');
 }
 
 function toggleNavMeshVisibility() {
   if (navGrid?.visual) navGrid.visual.visible = !navGrid.visual.visible;
 }
 
-// A* simplificado (grid)
 function findPath(start, end) {
   if (!navGrid) return null;
   const half = navGrid.size / 2;
@@ -2809,10 +2991,8 @@ function findPath(start, end) {
   const ex = Math.floor((end.x + half) / cell);
   const ez = Math.floor((end.z + half) / cell);
   const key = (x, z) => x + ',' + z;
-  const startKey = key(sx, sz);
   const endKey = key(ex, ez);
   if (navGrid.blocked.has(endKey)) {
-    // buscar celda libre cercana
     for (let dx = -2; dx <= 2; dx++) {
       for (let dz = -2; dz <= 2; dz++) {
         if (!navGrid.blocked.has(key(ex+dx, ez+dz))) {
@@ -2867,7 +3047,7 @@ function spawnEnemy(pos) {
   registerObject(enemy);
   enemies.push(enemy);
   $('aiCount').textContent = enemies.length;
-  logSys('👾 Enemigo spawneado');
+  logSys('Enemigo spawneado');
   return enemy;
 }
 
@@ -2877,18 +3057,15 @@ function updateEnemies(dt) {
   for (const e of enemies) {
     if (!e.userData.isEnemy) continue;
     const dToPlayer = e.position.distanceTo(player.position);
-    // Detectar
     if (dToPlayer < 20) e.userData.aiState = 'chase';
     else if (dToPlayer > 25) e.userData.aiState = 'patrol';
 
-    // Persecución con A*
     if (e.userData.aiState === 'chase') {
       if (now - e.userData.lastPathTime > 500 || !e.userData.path) {
         e.userData.lastPathTime = now;
         if (navGrid) e.userData.path = findPath(e.position, player.position);
         else e.userData.path = null;
       }
-      // Si no hay navmesh, moverse directo
       if (!e.userData.path) {
         const dx = player.position.x - e.position.x;
         const dz = player.position.z - e.position.z;
@@ -2910,7 +3087,6 @@ function updateEnemies(dt) {
           e.rotation.y = Math.atan2(dx, dz);
         }
       }
-      // Ataque
       if (dToPlayer < 1.5) {
         if (!e.userData.lastAttack || now - e.userData.lastAttack > 800) {
           e.userData.lastAttack = now;
@@ -2920,7 +3096,6 @@ function updateEnemies(dt) {
         }
       }
     }
-    // Mantener altura
     e.position.y = groundYAt(e.position.x, e.position.z, e.position.y + 5) + 0.8;
   }
 }
@@ -2932,7 +3107,7 @@ function buildToolsPanel() {
   const p = $('tools-panel');
   p.innerHTML = `
     <div class="section">
-      <div class="section-header"><span class="arrow">▼</span>TERRENO</div>
+      <div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>TERRENO</div>
       <div class="section-body">
         <div class="field"><label>Tamaño</label><input type="number" id="tlSize" value="50"></div>
         <div class="field"><label>Segmentos</label><input type="number" id="tlSegs" value="50"></div>
@@ -2944,14 +3119,14 @@ function buildToolsPanel() {
       </div>
     </div>
     <div class="section">
-      <div class="section-header"><span class="arrow">▼</span>FOLIAGE</div>
+      <div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>FOLIAGE</div>
       <div class="section-body">
         <div class="field"><label>Cantidad</label><input type="number" id="tlFoliageCount" value="200"></div>
         <button class="full" id="tlFoliage">Pintar foliage</button>
       </div>
     </div>
     <div class="section">
-      <div class="section-header"><span class="arrow">▼</span>SPLINE</div>
+      <div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>SPLINE</div>
       <div class="section-body">
         <button class="full" id="tlSplineMode">Modo Spline (${splineMode?'ON':'OFF'})</button>
         <button class="full" id="tlSplineClear">Limpiar spline</button>
@@ -2979,7 +3154,6 @@ function createTerrain() {
   const geo = new THREE.PlaneGeometry(size, size, segs, segs);
   geo.rotateX(-Math.PI/2);
   const pos = geo.attributes.position;
-  // Ruido simple
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i), z = pos.getZ(i);
     const h = Math.sin(x*0.2) * Math.cos(z*0.2) * 1.5 +
@@ -2997,7 +3171,7 @@ function createTerrain() {
   registerObject(mesh);
   selectObject(mesh);
   terrainMesh = mesh;
-  logSys('🏔️ Terreno creado: ' + size + 'm');
+  logSys('Terreno creado: ' + size + 'm');
   return mesh;
 }
 
@@ -3067,7 +3241,7 @@ function paintFoliage() {
   scene.add(inst);
   registerObject(inst);
   foliageInstances = inst;
-  logSys('🌲 Foliage pintado: ' + count + ' instancias');
+  logSys('Foliage pintado: ' + count + ' instancias');
 }
 
 function toggleSplineMode() {
@@ -3103,7 +3277,6 @@ function splineHandler(e) {
     scene.add(splineObj);
   }
   if (e.shiftKey) {
-    // Finalizar
     if (splineObj && !objects.includes(splineObj)) {
       objects.push(splineObj);
       renderOutliner();
@@ -3122,7 +3295,7 @@ function buildEnginePanel() {
   const p = $('engine-panel');
   p.innerHTML = `
     <div class="section">
-      <div class="section-header"><span class="arrow">▼</span>EXPORTAR</div>
+      <div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>EXPORTAR</div>
       <div class="section-body">
         <button class="full" id="enExportHTML">Exportar juego (.html)</button>
         <button class="full" id="enExportJSON">Exportar escena (.json)</button>
@@ -3132,7 +3305,7 @@ function buildEnginePanel() {
       </div>
     </div>
     <div class="section">
-      <div class="section-header"><span class="arrow">▼</span>WEBXR</div>
+      <div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>WEBXR</div>
       <div class="section-body">
         <button class="full" id="enVR">Entrar en VR</button>
         <div style="font-size:10px;color:var(--text-dim);margin-top:6px">
@@ -3141,7 +3314,7 @@ function buildEnginePanel() {
       </div>
     </div>
     <div class="section">
-      <div class="section-header"><span class="arrow">▼</span>INFORMACIÓN</div>
+      <div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>INFORMACIÓN</div>
       <div class="section-body" style="font-size:10px;color:var(--text-dim);line-height:1.6">
         <b style="color:#29d0ff">THREE 3D STUDIO ULTIMATE</b><br>
         Packs: Rendering + Física + IA + Tools + Engine<br>
@@ -3156,7 +3329,7 @@ function buildEnginePanel() {
       renderer.xr.enabled = true;
       navigator.xr?.requestSession('immersive-vr').then(session => {
         renderer.xr.setSession(session);
-        logSys('🥽 VR activado');
+        logSys('VR activado');
       }).catch(err => logErr('VR error: ' + err.message));
     } else {
       logWarn('WebXR no disponible en este dispositivo');
@@ -3214,7 +3387,7 @@ window.addEventListener('resize', () => {
 });
 <\/script></body></html>`;
   downloadFile('juego.html', html, 'text/html');
-  logSys('📦 Juego exportado: juego.html');
+  logSys('Juego exportado: juego.html');
 }
 
 // ═══════════════════════════════════════════════════════════
