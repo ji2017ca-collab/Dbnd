@@ -9,7 +9,7 @@
   --bg:#1a1d24; --panel:#23272f; --panel2:#2b2f38; --panel3:#353a45;
   --border:#3d4350; --border2:#4a5160; --accent:#2c8ce6; --accent2:#168be0;
   --text:#d6dbe3; --text-dim:#8a919c; --danger:#b03a3a; --ok:#3ac47a; --warn:#e0a52c;
-  --h-menubar:26px; --h-toolbar:30px; --w-left:210px; --w-right:260px;
+  --h-menubar:26px; --h-toolbar:30px; --w-left:210px; --w-right:295px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
@@ -89,6 +89,7 @@ hr{border:0;border-top:1px solid var(--border);margin:3px 0}
   border-right:1px solid var(--border);color:var(--text-dim);white-space:nowrap}
 .panel-tab.active{background:var(--panel);color:var(--text);border-bottom:2px solid var(--accent)}
 .panel-tab:hover{background:var(--panel3)}
+#rightpanel .panel-tab{padding:0 6px;font-size:10px}
 .panel-body{flex:1;overflow:auto;min-height:0}
 .panel-body.hidden{display:none}
 
@@ -237,11 +238,11 @@ hr{border:0;border-top:1px solid var(--border);margin:3px 0}
   pointer-events:none;z-index:11;display:none;line-height:1.5}
 
 @media(max-width:900px){
-  :root{--w-left:170px;--w-right:220px}
+  :root{--w-left:170px;--w-right:245px}
   #consoleWindow{width:340px;height:150px}
 }
 @media(max-width:650px){
-  :root{--w-left:130px;--w-right:170px}
+  :root{--w-left:130px;--w-right:190px}
   .mb-brand{display:none}
   #menubar .menu{padding:4px 6px;font-size:10px}
   .field input[type=number],.field input[type=text]{width:70px}
@@ -2262,7 +2263,6 @@ function cleanupPlayScripts() {
       if (player === o) player = null;
     }
   }
-  // Eliminar cualquier elemento DOM creado dinámicamente por scripts durante el juego
   const vp = $('viewport');
   for (const child of [...vp.children]) {
     if (!viewportInitialChildren.has(child)) {
@@ -2624,7 +2624,6 @@ function applyQuality(level) {
   logSys('Calidad: ' + level.toUpperCase());
 }
 
-// Decals
 const _decalRay = new THREE.Raycaster();
 function makeDecalTexture(type) {
   const c = document.createElement('canvas');
@@ -2678,7 +2677,6 @@ function placeDecal(e) {
   } catch(err) { console.warn(err); }
 }
 
-// LOD
 function createLODFor(target) {
   if (!target || !target.isMesh) { logWarn('Selecciona una Mesh'); return; }
   const geom = target.geometry;
@@ -2714,7 +2712,6 @@ function p1SimplifyGeom(geom, factor) {
   return g;
 }
 
-// Post-Process Volumes
 function createPostVolume(w=8, h=5, d=8) {
   const g = new THREE.Mesh(
     new THREE.BoxGeometry(w,h,d),
@@ -2755,7 +2752,6 @@ function updatePostVolumes(dt) {
   }
 }
 
-// Culling
 const _frustum = new THREE.Frustum();
 const _projMat = new THREE.Matrix4();
 function updateCulling() {
