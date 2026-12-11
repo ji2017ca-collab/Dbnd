@@ -9,7 +9,7 @@
   --bg:#1a1d24; --panel:#23272f; --panel2:#2b2f38; --panel3:#353a45;
   --border:#3d4350; --border2:#4a5160; --accent:#2c8ce6; --accent2:#168be0;
   --text:#d6dbe3; --text-dim:#8a919c; --danger:#b03a3a; --ok:#3ac47a; --warn:#e0a52c;
-  --h-menubar:26px; --h-toolbar:30px; --w-left:210px; --w-right:295px;
+  --h-menubar:26px; --h-toolbar:30px; --w-left:210px; --w-right:260px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);
@@ -50,7 +50,7 @@ hr{border:0;border-top:1px solid var(--border);margin:3px 0}
 .menu{position:relative;padding:4px 9px;cursor:pointer;border-radius:3px;white-space:nowrap;font-size:11px}
 .menu:hover{background:var(--panel3)}
 .menu-dropdown{display:none;position:absolute;top:100%;left:0;background:var(--panel2);
-  border:1px solid var(--border2);border-radius:3px;min-width:200px;z-index:50;padding:3px 0;
+  border:1px solid var(--border2);border-radius:3px;min-width:210px;z-index:50;padding:3px 0;
   box-shadow:0 4px 20px #000a}
 .menu:hover .menu-dropdown{display:block}
 .mi{padding:5px 12px;cursor:pointer;font-size:11px;display:flex;justify-content:space-between;gap:20px}
@@ -89,7 +89,6 @@ hr{border:0;border-top:1px solid var(--border);margin:3px 0}
   border-right:1px solid var(--border);color:var(--text-dim);white-space:nowrap}
 .panel-tab.active{background:var(--panel);color:var(--text);border-bottom:2px solid var(--accent)}
 .panel-tab:hover{background:var(--panel3)}
-#rightpanel .panel-tab{padding:0 6px;font-size:10px}
 .panel-body{flex:1;overflow:auto;min-height:0}
 .panel-body.hidden{display:none}
 
@@ -229,7 +228,7 @@ hr{border:0;border-top:1px solid var(--border);margin:3px 0}
 #scriptBottom{padding:6px 8px;display:flex;gap:5px;flex-wrap:wrap;background:var(--panel2);
   border-top:1px solid var(--border);flex-shrink:0}
 
-#assetInput,#textureInput,#audioInput{display:none}
+#assetInput,#textureInput,#audioInput,#sceneFileInput{display:none}
 
 /* PROFILER OVERLAY */
 #profilerOverlay{position:absolute;top:8px;left:200px;padding:6px 10px;
@@ -238,11 +237,11 @@ hr{border:0;border-top:1px solid var(--border);margin:3px 0}
   pointer-events:none;z-index:11;display:none;line-height:1.5}
 
 @media(max-width:900px){
-  :root{--w-left:170px;--w-right:245px}
+  :root{--w-left:170px;--w-right:220px}
   #consoleWindow{width:340px;height:150px}
 }
 @media(max-width:650px){
-  :root{--w-left:130px;--w-right:190px}
+  :root{--w-left:130px;--w-right:170px}
   .mb-brand{display:none}
   #menubar .menu{padding:4px 6px;font-size:10px}
   .field input[type=number],.field input[type=text]{width:70px}
@@ -314,7 +313,9 @@ hr{border:0;border-top:1px solid var(--border);margin:3px 0}
       <div class="menu-dropdown">
         <div class="mi" data-act="new">Nuevo <span class="shortcut">Ctrl+N</span></div>
         <div class="mi" data-act="save">Guardar escena <span class="shortcut">Ctrl+S</span></div>
-        <div class="mi" data-act="load">Cargar escena</div>
+        <div class="mi" data-act="load">Cargar escena <span class="shortcut">Ctrl+O</span></div>
+        <div class="mi" data-act="save-file">Guardar archivo (.json)</div>
+        <div class="mi" data-act="load-file">Abrir archivo (.json)</div>
         <hr>
         <div class="mi" data-act="export-html">Exportar juego (.html)</div>
         <div class="mi" data-act="export-json">Exportar escena (.json)</div>
@@ -475,9 +476,13 @@ hr{border:0;border-top:1px solid var(--border);margin:3px 0}
         <div class="section">
           <div class="section-header"><span class="arrow"><svg class="ico ico-sm"><use href="#i-chev-down"/></svg></span>ILUMINACIÓN</div>
           <div class="section-body">
+            <div class="field"><label>Color sol</label><input type="color" id="sunColor" value="#ffffff"></div>
+            <div class="field"><label>Intensidad sol</label><input type="range" id="sunIntensity" min="0" max="6" step="0.1" value="2.5"></div>
+            <div class="field"><label>Color ambiente</label><input type="color" id="ambientColor" value="#ffffff"></div>
+            <div class="field"><label>Intensidad amb.</label><input type="range" id="ambientIntensity" min="0" max="4" step="0.05" value="1.4"></div>
             <div class="field"><label>Hora del día</label><input type="range" id="dayTime" min="0" max="1" step="0.01" value="0.4"></div>
             <div class="field"><label>Ciclo automático</label><input type="checkbox" id="dayAuto"></div>
-            <div class="field"><label>Intensidad sol</label><input type="range" id="sunIntensity" min="0" max="5" step="0.1" value="2.5"></div>
+            <div class="field"><label>Sombras</label><input type="checkbox" id="shadowsEnabled" checked></div>
           </div>
         </div>
         <div class="section">
@@ -501,6 +506,7 @@ hr{border:0;border-top:1px solid var(--border);margin:3px 0}
 <input type="file" id="assetInput" accept=".glb,.gltf,.obj">
 <input type="file" id="textureInput" accept="image/*">
 <input type="file" id="audioInput" accept="audio/*">
+<input type="file" id="sceneFileInput" accept=".json,.t3d.json">
 
 <div id="scriptModal">
   <div id="scriptTop"><strong>EDITOR DE SCRIPTS</strong><button id="closeScripts"><svg class="ico ico-sm"><use href="#i-close"/></svg> Cerrar</button></div>
@@ -545,7 +551,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { TransformControls } from 'three/addons/controls/TransformControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
-import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -561,9 +567,20 @@ const $ = id => document.getElementById(id);
 const V3 = THREE.Vector3;
 const svgIcon = (id, sm = false) => `<svg class="ico${sm ? ' ico-sm' : ''}"><use href="#${id}"/></svg>`;
 
+const SAVE_STORAGE_PREFIX = 't3ds_slot_';
+const ACTIVE_SLOT_KEY = 't3ds_active_slot';
+let activeSaveSlot = 'slot_1';
+
+// Vectores y cajas reutilizables para evitar asignaciones por frame
+const _tmpBoxA = new THREE.Box3();
+const _tmpBoxB = new THREE.Box3();
+const _tmpSize = new V3();
+const _tmpDir = new V3();
+const _tmpColorA = new THREE.Color();
+const _tmpColorB = new THREE.Color();
+
 // ═══════════════════════════════════════════════════════════
 // RASTREADOR DE RECURSOS DE SCRIPTS EN MODO JUEGO
-// (limpia listeners, timers, rAF y controles DOM al parar)
 // ═══════════════════════════════════════════════════════════
 const runtimeTrack = {
   listeners: [],
@@ -658,16 +675,33 @@ let currentFPS = 60, frameCounter = 0, fpsTimer = 0;
 let history = [], hIndex = -1;
 let profilerVisible = false, profilerLastUpdate = 0;
 let sculptMode = false, foliageMode = false, splineMode = false;
-let selectedDecal = null, decals = [];
+let decals = [];
 let navGrid = null, enemies = [];
 let terrainMesh = null, foliageInstances = null;
 let splinePoints = [], splineObj = null;
 let viewportInitialChildren = new Set();
 let bodyInitialChildren = new Set();
-let world = { timeOfDay: 0.4, dayAuto: false, bloom: 0.35, vignette: 0.5, quality: 'medium' };
-let P1 = { ssr: false, ssrOpacity: 0.5, ssrMaxDist: 100, ssao: true, smaa: true,
-           motionBlur: false, mbDamp: 0.92, culling: true, decals: true,
-           postVolumes: [], activeVolume: null };
+let world = {
+  timeOfDay: 0.4,
+  dayAuto: false,
+  bloom: 0.35,
+  vignette: 0.5,
+  quality: 'medium',
+  sunColor: 0xffffff,
+  sunIntensity: 2.5,
+  ambientColor: 0xffffff,
+  ambientIntensity: 1.4,
+  shadowsEnabled: true,
+  fogColor: 0x87a9c5,
+  fogNear: 45,
+  fogFar: 180,
+  background: 0x87a9c5
+};
+let P1 = {
+  ssr: false, ssrOpacity: 0.5, ssrMaxDist: 100, ssao: false, smaa: false,
+  motionBlur: false, mbDamp: 0.92, culling: true, decals: true,
+  postVolumes: [], activeVolume: null
+};
 
 // ═══════════════════════════════════════════════════════════
 // INICIALIZACIÓN
@@ -680,17 +714,17 @@ $('start').onclick = () => {
 
 function initialize() {
   scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x87a9c5);
-  scene.fog = new THREE.Fog(0x87a9c5, 45, 180);
+  scene.background = new THREE.Color(world.background);
+  scene.fog = new THREE.Fog(world.fogColor, world.fogNear, world.fogFar);
 
   camera = new THREE.PerspectiveCamera(60, 1, 0.1, 1000);
   camera.position.set(8, 7, 10);
   audioListener = new THREE.AudioListener();
   camera.add(audioListener);
 
-  renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.shadowMap.enabled = true;
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.shadowMap.enabled = world.shadowsEnabled;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -702,14 +736,15 @@ function initialize() {
 
   controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
   controls.target.set(0, 1, 0);
 
-  ambientLight = new THREE.HemisphereLight(0xffffff, 0x566477, 1.4);
+  ambientLight = new THREE.HemisphereLight(world.ambientColor, 0x566477, world.ambientIntensity);
   scene.add(ambientLight);
-  sunLight = new THREE.DirectionalLight(0xffffff, 2.5);
+  sunLight = new THREE.DirectionalLight(world.sunColor, world.sunIntensity);
   sunLight.position.set(8, 15, 8);
-  sunLight.castShadow = true;
-  sunLight.shadow.mapSize.set(2048, 2048);
+  sunLight.castShadow = world.shadowsEnabled;
+  sunLight.shadow.mapSize.set(1024, 1024);
   sunLight.shadow.camera.left = -30;
   sunLight.shadow.camera.right = 30;
   sunLight.shadow.camera.top = 30;
@@ -726,12 +761,11 @@ function initialize() {
   groundMesh.userData.isGround = true;
   scene.add(groundMesh);
 
-  const grid = new THREE.GridHelper(200, 200, 0x455363, 0x687786);
+  const grid = new THREE.GridHelper(200, 100, 0x455363, 0x687786);
   grid.position.y = 0.01;
   scene.add(grid);
   scene.add(new THREE.AxesHelper(2));
 
-  // ═══ PACK 1: COMPOSER PROFESIONAL ═══
   const vpW = $('viewport').clientWidth || 800;
   const vpH = $('viewport').clientHeight || 600;
   composer = new EffectComposer(renderer);
@@ -739,6 +773,7 @@ function initialize() {
 
   ssaoPass = new SSAOPass(scene, camera, vpW, vpH);
   ssaoPass.kernelRadius = 8;
+  ssaoPass.enabled = P1.ssao;
   composer.addPass(ssaoPass);
 
   ssrPass = new SSRPass({
@@ -748,24 +783,25 @@ function initialize() {
   ssrPass.maxDistance = 100;
   ssrPass.thickness = 0.02;
   ssrPass.opacity = 0.5;
-  ssrPass.enabled = false;
+  ssrPass.enabled = P1.ssr;
   composer.addPass(ssrPass);
 
   afterimagePass = new AfterimagePass(0.92);
-  afterimagePass.enabled = false;
+  afterimagePass.enabled = P1.motionBlur;
   composer.addPass(afterimagePass);
 
-  bloomPass = new UnrealBloomPass(new THREE.Vector2(vpW, vpH), 0.35, 0.6, 0.85);
+  bloomPass = new UnrealBloomPass(new THREE.Vector2(vpW, vpH), world.bloom, 0.6, 0.85);
   composer.addPass(bloomPass);
 
   vignettePass = new ShaderPass({
-    uniforms: { tDiffuse: { value: null }, intensity: { value: 0.5 }, flash: { value: 0 } },
+    uniforms: { tDiffuse: { value: null }, intensity: { value: world.vignette }, flash: { value: 0 } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
     fragmentShader: 'uniform sampler2D tDiffuse; uniform float intensity; uniform float flash; varying vec2 vUv; void main(){ vec4 c=texture2D(tDiffuse,vUv); float d=distance(vUv,vec2(.5)); c.rgb*=1.-smoothstep(.4,.9,d)*intensity; c.rgb=mix(c.rgb,vec3(1.,0.,0.),flash); gl_FragColor=c; }'
   });
   composer.addPass(vignettePass);
 
   smaaPass = new SMAAPass(vpW, vpH);
+  smaaPass.enabled = P1.smaa;
   composer.addPass(smaaPass);
 
   transform = new TransformControls(camera, renderer.domElement);
@@ -794,6 +830,10 @@ function initialize() {
   requestAnimationFrame(resize);
 
   try { prefabs = JSON.parse(localStorage.getItem('t3ds_prefabs') || '{}'); } catch(e){}
+  try {
+    const savedSlot = localStorage.getItem(ACTIVE_SLOT_KEY);
+    if (savedSlot) activeSaveSlot = savedSlot;
+  } catch(e){}
   renderPrefabs();
 
   setupUI();
@@ -805,12 +845,26 @@ function initialize() {
   buildToolsPanel();
   buildEnginePanel();
 
-  createPrimitive('cube');
-  createLight('point');
+  const autosaveRaw = localStorage.getItem(SAVE_STORAGE_PREFIX + 'autosave') || localStorage.getItem('t3ds_scene');
+  if (autosaveRaw) {
+    try {
+      restoreScene(JSON.parse(autosaveRaw), { silent: true });
+      logSys('Escena restaurada automáticamente sin cambios');
+    } catch(e) {
+      initDefaultScene();
+    }
+  } else {
+    initDefaultScene();
+  }
+
   snapshot();
-  logSys('THREE 3D STUDIO ULTIMATE cargado');
-  logSys('Pestañas: Render · Física · IA · Tools · Motor');
+  logSys('THREE 3D STUDIO ULTIMATE cargado (modo rendimiento activo)');
   animate(0);
+}
+
+function initDefaultScene() {
+  createPrimitive('cube', new V3(0, 1, 0), { silentSelect: false });
+  createLight('point', 0xffffff, 20, { silentSelect: true });
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -819,51 +873,53 @@ function initialize() {
 function geometryFor(type, p = {}) {
   switch(type){
     case 'cube': return new THREE.BoxGeometry(p.width||2, p.height||2, p.depth||2);
-    case 'sphere': return new THREE.SphereGeometry(p.radius||1, 32, 24);
-    case 'cylinder': return new THREE.CylinderGeometry(p.radiusTop||1, p.radiusBottom||1, p.height||2, 32);
-    case 'cone': return new THREE.ConeGeometry(p.radius||1, p.height||2, 32);
-    case 'torus': return new THREE.TorusGeometry(p.radius||1, p.tube||0.4, 16, 32);
+    case 'sphere': return new THREE.SphereGeometry(p.radius||1, 24, 18);
+    case 'cylinder': return new THREE.CylinderGeometry(p.radiusTop||1, p.radiusBottom||1, p.height||2, 24);
+    case 'cone': return new THREE.ConeGeometry(p.radius||1, p.height||2, 24);
+    case 'torus': return new THREE.TorusGeometry(p.radius||1, p.tube||0.4, 12, 24);
     case 'plane': return new THREE.PlaneGeometry(p.width||4, p.height||4);
     default: return new THREE.BoxGeometry(1,1,1);
   }
 }
 
-function createPrimitive(type, pos = new V3(0,1,0)) {
-  cubeCount++;
-  const geo = geometryFor(type);
+function createPrimitive(type, pos = new V3(0,1,0), opts = {}) {
+  if (!opts.noIncrement) cubeCount++;
+  const geo = geometryFor(type, opts.geoParams);
   const colors = { cube:0x2585d9, sphere:0x21a77b, cylinder:0xd98d29,
                    cone:0xd95a3d, torus:0xa14fd9, plane:0x7a8896 };
   const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
-    color: colors[type]||0x2585d9, roughness:0.45, metalness:0.1
+    color: opts.color ?? (colors[type]||0x2585d9), roughness: opts.rough ?? 0.45, metalness: opts.metal ?? 0.1
   }));
   mesh.position.copy(pos);
-  mesh.name = type.charAt(0).toUpperCase()+type.slice(1)+'.'+String(cubeCount).padStart(3,'0');
+  mesh.name = opts.name || (type.charAt(0).toUpperCase()+type.slice(1)+'.'+String(cubeCount).padStart(3,'0'));
   mesh.userData.primitive = type;
   mesh.userData.geoParams = { ...geo.parameters };
   mesh.userData.physics = { enabled:false, mass:1, useGravity:true, velocity:new V3() };
-  if (type === 'plane') mesh.rotation.x = -Math.PI/2;
+  if (type === 'plane' && !opts.skipDefaultRot) mesh.rotation.x = -Math.PI/2;
   scene.add(mesh);
-  registerObject(mesh);
-  selectObject(mesh);
+  registerObject(mesh, { skipRender: opts.skipRender });
+  if (!opts.silentSelect) selectObject(mesh);
   return mesh;
 }
 
-function createLight(type='point', color=0xffffff, intensity=20) {
+function createLight(type='point', color=0xffffff, intensity=20, opts = {}) {
   let light;
-  if (type === 'point') light = new THREE.PointLight(color, intensity, 20);
+  const dist = opts.distance ?? 20;
+  if (type === 'point') light = new THREE.PointLight(color, intensity, dist);
   else if (type === 'spot') {
-    light = new THREE.SpotLight(color, intensity, 25, Math.PI/6, 0.4);
-    light.castShadow = true;
+    light = new THREE.SpotLight(color, intensity, dist, Math.PI/6, 0.4);
+    light.castShadow = opts.castShadow ?? false;
   } else {
     light = new THREE.DirectionalLight(color, intensity);
-    light.castShadow = true;
+    light.castShadow = opts.castShadow ?? false;
   }
-  light.name = 'Luz.'+type+'.'+(objects.length+1);
+  light.name = opts.name || ('Luz.'+type+'.'+(objects.length+1));
   light.position.set(3,5,3);
   light.userData.isLight = true;
   light.userData.lightType = type;
   light.userData.lightColor = color;
   light.userData.lightIntensity = intensity;
+  light.userData.lightDistance = dist;
   const icon = new THREE.Mesh(
     new THREE.SphereGeometry(0.2, 8, 6),
     new THREE.MeshBasicMaterial({ color, depthTest:false, transparent:true, opacity:0.85 })
@@ -871,40 +927,48 @@ function createLight(type='point', color=0xffffff, intensity=20) {
   icon.userData.isEditorHelper = true;
   light.add(icon);
   scene.add(light);
-  registerObject(light);
-  selectObject(light);
+  registerObject(light, { skipRender: opts.skipRender });
+  if (!opts.silentSelect) selectObject(light);
   return light;
 }
 
-function createTrigger(w=4,h=3,d=4) {
+function createTrigger(w=4,h=3,d=4, opts = {}) {
   const g = new THREE.Mesh(
     new THREE.BoxGeometry(w,h,d),
     new THREE.MeshBasicMaterial({ color:0x29d0ff, transparent:true, opacity:0.18, wireframe:true })
   );
   g.position.y = h/2;
-  g.name = 'Trigger.'+(objects.length+1);
+  g.name = opts.name || ('Trigger.'+(objects.length+1));
   g.userData.isTrigger = true;
   g.userData.noCollision = true;
   g.userData.trigger = { inside:false };
   g.userData.physics = { enabled:false, mass:1, useGravity:false, velocity:new V3() };
   scene.add(g);
-  registerObject(g);
-  selectObject(g);
+  registerObject(g, { skipRender: opts.skipRender });
+  if (!opts.silentSelect) selectObject(g);
   return g;
 }
 
-function registerObject(o) {
+function registerObject(o, opts = {}) {
   objects.push(o);
-  o.traverse(c => { if (c.isMesh) { c.castShadow=true; c.receiveShadow=true; } });
-  renderOutliner();
-  renderScriptOutliner();
-  $('objectCount').textContent = objects.length + ' objetos';
+  o.traverse(c => {
+    if (c.isMesh && !c.userData.isEditorHelper && !o.userData.isLight) {
+      c.castShadow = world.shadowsEnabled;
+      c.receiveShadow = world.shadowsEnabled;
+    }
+  });
+  if (!opts.skipRender) {
+    renderOutliner();
+    renderScriptOutliner();
+    $('objectCount').textContent = objects.length + ' objetos';
+  }
 }
 
 function selectObject(o) {
   selected = o;
-  if (!scriptTarget) scriptTarget = o;
-  transform.attach(o);
+  if (!scriptTarget && o) scriptTarget = o;
+  if (o) transform.attach(o);
+  else transform.detach();
   renderOutliner();
   buildInspector();
 }
@@ -919,11 +983,14 @@ function deselect() {
 function deleteSelected() {
   if (!selected) return;
   if (selected === player) { player = null; if (isPlaying) stopGame(); }
+  scriptLinks = scriptLinks.filter(l => l.from !== selected && l.to !== selected);
+  enemies = enemies.filter(e => e !== selected);
   scene.remove(selected);
   objects = objects.filter(o => o !== selected);
   selected = null;
   transform.detach();
   renderOutliner();
+  renderScriptOutliner();
   buildInspector();
   $('objectCount').textContent = objects.length + ' objetos';
   snapshot();
@@ -935,11 +1002,18 @@ function duplicateSelected() {
   const copy = o.clone(true);
   copy.name = o.name + '_Copia';
   copy.position.x += 2;
-  copy.userData = { ...o.userData };
+  copy.userData = {
+    ...o.userData,
+    geoParams: o.userData.geoParams ? { ...o.userData.geoParams } : undefined,
+    postSettings: o.userData.postSettings ? { ...o.userData.postSettings } : undefined
+  };
   delete copy.userData.update;
   delete copy.userData.events;
   if (o.userData.physics) copy.userData.physics = { ...o.userData.physics, velocity:new V3() };
-  copy.traverse(c => { if (c.isMesh && c.material) c.material = c.material.clone(); });
+  copy.traverse(c => {
+    if (c.isMesh && c.material) c.material = c.material.clone();
+    if (c.userData) c.userData = { ...c.userData };
+  });
   scene.add(copy);
   registerObject(copy);
   selectObject(copy);
@@ -1035,6 +1109,19 @@ function buildInspector() {
       </div>
     </div></div>`;
 
+  if (o.userData.isLight && o.isLight) {
+    const lHex = '#' + new THREE.Color(o.userData.lightColor ?? o.color.getHex()).getHexString();
+    const lInt = o.userData.lightIntensity ?? o.intensity;
+    const lDist = o.userData.lightDistance ?? o.distance ?? 20;
+    html += `<div class="section"><div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>LUZ (${(o.userData.lightType||'').toUpperCase()})</div>
+      <div class="section-body">
+        <div class="field"><label>Color</label><input type="color" id="lightColorInp" value="${lHex}"></div>
+        <div class="field"><label>Intensidad</label><input type="number" id="lightIntInp" step="1" min="0" value="${lInt}"></div>
+        <div class="field"><label>Alcance</label><input type="number" id="lightDistInp" step="1" min="0" value="${lDist}"></div>
+        <div class="field"><label>Sombras</label><input type="checkbox" id="lightShadowInp" ${o.castShadow?'checked':''}></div>
+      </div></div>`;
+  }
+
   if (mat && !o.userData.isLight) {
     html += `<div class="section"><div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>MATERIAL</div>
       <div class="section-body">
@@ -1081,11 +1168,34 @@ function buildInspector() {
 function bindInspector() {
   const o = selected;
   if (!o) return;
-  $('objName').oninput = e => { o.name = e.target.value; renderOutliner(); };
+  $('objName').oninput = e => { o.name = e.target.value; renderOutliner(); renderScriptOutliner(); };
   $('objVisible').onchange = e => { o.visible = e.target.checked; renderOutliner(); };
   ['px','py','pz'].forEach((id,i) => $(id).oninput = e => o.position.setComponent(i, num(e.target.value)));
   ['rx','ry','rz'].forEach((id,i) => $(id).oninput = e => o.rotation.setComponent(i, THREE.MathUtils.degToRad(num(e.target.value))));
   ['sx','sy','sz'].forEach((id,i) => $(id).oninput = e => o.scale.setComponent(i, Math.max(0.01, num(e.target.value))));
+
+  if (o.userData.isLight && o.isLight) {
+    $('lightColorInp').oninput = e => {
+      const hex = new THREE.Color(e.target.value).getHex();
+      o.userData.lightColor = hex;
+      o.color.setHex(hex);
+      const helper = o.children.find(c => c.userData.isEditorHelper);
+      if (helper?.material?.color) helper.material.color.setHex(hex);
+    };
+    $('lightIntInp').oninput = e => {
+      const v = Math.max(0, num(e.target.value));
+      o.intensity = v;
+      o.userData.lightIntensity = v;
+    };
+    $('lightDistInp').oninput = e => {
+      const v = Math.max(0, num(e.target.value));
+      if ('distance' in o) o.distance = v;
+      o.userData.lightDistance = v;
+    };
+    $('lightShadowInp').onchange = e => {
+      o.castShadow = e.target.checked;
+    };
+  }
 
   const mesh = o.isMesh?o:o.getObjectByProperty('isMesh', true);
   const mat = mesh?.material;
@@ -1176,6 +1286,7 @@ function setupInput() {
         if (k === 'y') { e.preventDefault(); redo(); }
         if (k === 'd') { e.preventDefault(); duplicateSelected(); }
         if (k === 's') { e.preventDefault(); saveSceneToStorage(); }
+        if (k === 'o') { e.preventDefault(); loadSceneFromStorage(); }
       }
     }
     if (isPlaying) {
@@ -1262,6 +1373,7 @@ function setupUI() {
   $('assetInput').onchange = loadModel;
   $('textureInput').onchange = loadTexture;
   $('audioInput').onchange = loadAudioFile;
+  $('sceneFileInput').onchange = handleSceneFileLoad;
   $('hierarchySearch').oninput = renderOutliner;
   $('consoleToggleBtn').onclick = toggleConsole;
   $('consoleCloseBtn').onclick = () => { consoleOpen = false; $('consoleWindow').classList.remove('open'); };
@@ -1272,12 +1384,65 @@ function setupUI() {
   };
   makeDraggable($('consoleWindow'), $('consoleHead'));
 
-  $('dayTime').oninput = e => { world.timeOfDay = num(e.target.value); updateDayNight(0); };
+  $('sunColor').oninput = e => {
+    const hex = new THREE.Color(e.target.value).getHex();
+    world.sunColor = hex;
+    sunLight.color.setHex(hex);
+  };
+  $('sunIntensity').oninput = e => {
+    world.sunIntensity = num(e.target.value);
+    sunLight.intensity = world.sunIntensity;
+  };
+  $('ambientColor').oninput = e => {
+    const hex = new THREE.Color(e.target.value).getHex();
+    world.ambientColor = hex;
+    ambientLight.color.setHex(hex);
+  };
+  $('ambientIntensity').oninput = e => {
+    world.ambientIntensity = num(e.target.value);
+    ambientLight.intensity = world.ambientIntensity;
+  };
+  $('dayTime').oninput = e => { world.timeOfDay = num(e.target.value); updateDayNight(0, true); };
   $('dayAuto').onchange = e => world.dayAuto = e.target.checked;
-  $('sunIntensity').oninput = e => sunLight.intensity = num(e.target.value);
-  $('fogColor').oninput = e => { scene.fog.color.set(e.target.value); scene.background.set(e.target.value); };
-  $('fogNear').oninput = e => scene.fog.near = num(e.target.value);
-  $('fogFar').oninput = e => scene.fog.far = num(e.target.value);
+  $('shadowsEnabled').onchange = e => applyShadowsEnabled(e.target.checked);
+  $('fogColor').oninput = e => {
+    const hex = new THREE.Color(e.target.value).getHex();
+    world.fogColor = hex;
+    world.background = hex;
+    scene.fog.color.setHex(hex);
+    scene.background.setHex(hex);
+  };
+  $('fogNear').oninput = e => { world.fogNear = num(e.target.value); scene.fog.near = world.fogNear; };
+  $('fogFar').oninput = e => { world.fogFar = num(e.target.value); scene.fog.far = world.fogFar; };
+}
+
+function applyShadowsEnabled(enabled) {
+  world.shadowsEnabled = !!enabled;
+  if (renderer) renderer.shadowMap.enabled = world.shadowsEnabled;
+  if (sunLight) sunLight.castShadow = world.shadowsEnabled;
+  if (groundMesh) groundMesh.receiveShadow = world.shadowsEnabled;
+  for (const o of objects) {
+    if (o.userData.isLight) continue;
+    o.traverse(c => {
+      if (c.isMesh && !c.userData.isEditorHelper) {
+        c.castShadow = world.shadowsEnabled;
+        c.receiveShadow = world.shadowsEnabled;
+      }
+    });
+  }
+}
+
+function syncWorldUI() {
+  if ($('sunColor')) $('sunColor').value = '#' + new THREE.Color(world.sunColor ?? 0xffffff).getHexString();
+  if ($('sunIntensity')) $('sunIntensity').value = world.sunIntensity ?? sunLight.intensity;
+  if ($('ambientColor')) $('ambientColor').value = '#' + new THREE.Color(world.ambientColor ?? 0xffffff).getHexString();
+  if ($('ambientIntensity')) $('ambientIntensity').value = world.ambientIntensity ?? ambientLight.intensity;
+  if ($('dayTime')) $('dayTime').value = world.timeOfDay;
+  if ($('dayAuto')) $('dayAuto').checked = !!world.dayAuto;
+  if ($('shadowsEnabled')) $('shadowsEnabled').checked = world.shadowsEnabled !== false;
+  if ($('fogColor')) $('fogColor').value = '#' + new THREE.Color(scene.fog?.color || world.fogColor || 0x87a9c5).getHexString();
+  if ($('fogNear')) $('fogNear').value = scene.fog?.near ?? world.fogNear ?? 45;
+  if ($('fogFar')) $('fogFar').value = scene.fog?.far ?? world.fogFar ?? 180;
 }
 
 function switchTab(side, name) {
@@ -1295,6 +1460,8 @@ function handleMenuAction(act) {
     case 'new': if (confirm('¿Nueva escena?')) newScene(); break;
     case 'save': saveSceneToStorage(); break;
     case 'load': loadSceneFromStorage(); break;
+    case 'save-file': saveSceneToFile(); break;
+    case 'load-file': $('sceneFileInput').click(); break;
     case 'export-html': exportGameHTML(); break;
     case 'export-json': exportSceneJSON(); break;
     case 'exit': exitProgram(); break;
@@ -1321,12 +1488,12 @@ function handleMenuAction(act) {
     case 'reset-cam': camera.position.set(8,7,10); controls.target.set(0,1,0); controls.update(); break;
     case 'help-keys': showHelpKeys(); break;
     case 'help-packs': showHelpPacks(); break;
-    case 'terrain': createTerrain(); break;
+    case 'terrain': createTerrain(); snapshot(); break;
     case 'sculpt-mode': toggleSculptMode(); break;
     case 'foliage-mode': toggleFoliageMode(); break;
     case 'spline-tool': toggleSplineMode(); break;
     case 'navmesh-build': buildNavMesh(); break;
-    case 'spawn-enemy': spawnEnemy(); break;
+    case 'spawn-enemy': spawnEnemy(); snapshot(); break;
   }
 }
 
@@ -1439,15 +1606,16 @@ function updateMinimap() {
   g.lineTo(Math.cos(na-0.12)*R*0.65, Math.sin(na-0.12)*R*0.65);
   g.fill();
   const scale = R / 50;
-  objects.forEach(o => {
-    if (!(o.userData.objective || o.userData.isCheckpoint || o.userData.isEnemy || o.userData.isTrigger)) return;
+  for (let i = 0; i < objects.length; i++) {
+    const o = objects[i];
+    if (!(o.userData.objective || o.userData.isCheckpoint || o.userData.isEnemy || o.userData.isTrigger)) continue;
     const dx = o.position.x - player.position.x;
     const dz = o.position.z - player.position.z;
     const ang = Math.atan2(dz,dx) - gameCameraYaw - Math.PI/2;
     const dist = Math.min(R-4, Math.hypot(dx,dz)*scale);
     g.fillStyle = o.userData.isEnemy ? '#ff3333' : o.userData.isCheckpoint ? '#3ac47a' : o.userData.isTrigger ? '#a14fd9' : '#ffdd44';
     g.beginPath(); g.arc(Math.cos(ang)*dist, Math.sin(ang)*dist, 3.5, 0, Math.PI*2); g.fill();
-  });
+  }
   g.fillStyle = '#29d0ff';
   g.beginPath();
   g.moveTo(0,-8); g.lineTo(6,8); g.lineTo(0,4); g.lineTo(-6,8);
@@ -1456,36 +1624,43 @@ function updateMinimap() {
 }
 
 // ═══════════════════════════════════════════════════════════
-// FÍSICA DEL JUGADOR (raycast + AABB)
+// FÍSICA DEL JUGADOR (raycast + AABB reutilizable)
 // ═══════════════════════════════════════════════════════════
 const _rayDown = new THREE.Raycaster();
 const _down = new V3(0,-1,0);
-const _pb = new THREE.Box3();
 
 function groundYAt(x, z, fromY) {
   _rayDown.set(new V3(x, fromY, z), _down);
   _rayDown.far = fromY + 40;
-  const targets = [groundMesh, ...objects.filter(o => o !== player && o.visible && !o.userData.isTrigger && !o.userData.isLight && !o.userData.isEditorHelper)];
+  const targets = [groundMesh];
+  for (let i = 0; i < objects.length; i++) {
+    const o = objects[i];
+    if (o !== player && o.visible && !o.userData.isTrigger && !o.userData.isLight && !o.userData.isEditorHelper) {
+      targets.push(o);
+    }
+  }
   const hits = _rayDown.intersectObjects(targets, true);
-  for (const h of hits) {
-    let t = h.object, isPlayer = false;
+  for (let i = 0; i < hits.length; i++) {
+    let t = hits[i].object, isPlayer = false;
     while (t) { if (t === player) { isPlayer = true; break; } t = t.parent; }
     if (isPlayer) continue;
-    return h.point.y;
+    return hits[i].point.y;
   }
   return 0;
 }
 
 function movePlayerAxis(dx, dz) {
   if (!player) return;
-  const size = new THREE.Box3().setFromObject(player).getSize(new V3());
-  const hx = size.x/2, hz = size.z/2, hh = (player.userData.halfHeight||1);
+  _tmpBoxA.setFromObject(player).getSize(_tmpSize);
+  const hx = _tmpSize.x * 0.5, hz = _tmpSize.z * 0.5, hh = (player.userData.halfHeight || 1);
   const canGo = (x, z) => {
-    _pb.min.set(x - hx, player.position.y - hh + 0.15, z - hz);
-    _pb.max.set(x + hx, player.position.y + hh - 0.15, z + hz);
-    for (const o of objects) {
-      if (o === player || !o.visible || o.userData.noCollision || o.userData.isTrigger || o.userData.isLight) continue;
-      if (_pb.intersectsBox(new THREE.Box3().setFromObject(o))) return false;
+    _tmpBoxA.min.set(x - hx, player.position.y - hh + 0.15, z - hz);
+    _tmpBoxA.max.set(x + hx, player.position.y + hh - 0.15, z + hz);
+    for (let i = 0; i < objects.length; i++) {
+      const o = objects[i];
+      if (o === player || !o.visible || o.userData.noCollision || o.userData.isTrigger || o.userData.isLight || o.userData.isEditorHelper || o.isLine) continue;
+      _tmpBoxB.setFromObject(o);
+      if (_tmpBoxA.intersectsBox(_tmpBoxB)) return false;
     }
     return true;
   };
@@ -1514,16 +1689,18 @@ function respawnPlayer() {
 }
 
 function physicsUpdate(dt) {
-  for (const o of objects) {
+  const grav = physicsWorld?.gravity ?? -9.81;
+  for (let i = 0; i < objects.length; i++) {
+    const o = objects[i];
     if (o === player) continue;
     const p = o.userData.physics;
     if (!p?.enabled) continue;
     if (!p.velocity) p.velocity = new V3();
-    if (p.useGravity) p.velocity.y -= 9.81 * dt;
+    if (p.useGravity) p.velocity.y += grav * dt;
     o.position.addScaledVector(p.velocity, dt);
-    const box = new THREE.Box3().setFromObject(o);
-    if (box.min.y < 0) {
-      o.position.y -= box.min.y;
+    _tmpBoxA.setFromObject(o);
+    if (_tmpBoxA.min.y < 0) {
+      o.position.y -= _tmpBoxA.min.y;
       if (p.velocity.y < 0) p.velocity.y = 0;
     }
   }
@@ -1533,11 +1710,11 @@ function playerUpdate(dt) {
   if (!isPlaying || !player || isPaused || dialogOpen) return;
   const fwd = (keys.w || keys.arrowup || touchKeys.forward ? 1 : 0) - (keys.s || keys.arrowdown || touchKeys.back ? 1 : 0);
   const side = (keys.d || keys.arrowright || touchKeys.right ? 1 : 0) - (keys.a || keys.arrowleft || touchKeys.left ? 1 : 0);
-  const dir = new V3(side, 0, -fwd);
+  _tmpDir.set(side, 0, -fwd);
   const speed = isCrouching ? 2.2 : (isSprinting ? 8.5 : 5);
-  if (dir.lengthSq() > 0) {
-    dir.normalize().applyAxisAngle(new V3(0,1,0), gameCameraYaw);
-    movePlayerAxis(dir.x * speed * dt, dir.z * speed * dt);
+  if (_tmpDir.lengthSq() > 0) {
+    _tmpDir.normalize().applyAxisAngle(_down.set(0,1,0).negate(), gameCameraYaw);
+    movePlayerAxis(_tmpDir.x * speed * dt, _tmpDir.z * speed * dt);
   }
   const p = player.userData.physics;
   p.velocity.y -= 22 * dt;
@@ -1553,7 +1730,7 @@ function playerUpdate(dt) {
   if (player.position.y < -20) respawnPlayer();
 
   const eyeOffset = (player.userData.eyeOffset??0.6) * (isCrouching?0.55:1);
-  const moving = dir.lengthSq() > 0;
+  const moving = _tmpDir.lengthSq() > 0;
   if (moving && player.userData.isGrounded) cameraBobTime += dt * (isSprinting?14:9);
   else cameraBobTime = 0;
   const bobY = Math.sin(cameraBobTime) * 0.06 * (moving?1:0);
@@ -1567,8 +1744,8 @@ function playerUpdate(dt) {
   }
 
   if (thirdPerson) {
-    const back = new V3(0,0,6).applyAxisAngle(new V3(0,1,0), gameCameraYaw);
-    camera.position.set(player.position.x + back.x + sx, player.position.y + eyeOffset + 1.2 + bobY + sy, player.position.z + back.z);
+    _tmpDir.set(0,0,6).applyAxisAngle(new V3(0,1,0), gameCameraYaw);
+    camera.position.set(player.position.x + _tmpDir.x + sx, player.position.y + eyeOffset + 1.2 + bobY + sy, player.position.z + _tmpDir.z);
     camera.lookAt(player.position.x, player.position.y + eyeOffset, player.position.z);
   } else {
     camera.position.set(player.position.x + sx, player.position.y + eyeOffset + bobY + sy, player.position.z);
@@ -1680,23 +1857,25 @@ function playSoundNamed(name, { loop=false, volume=1, object=null } = {}) {
 }
 
 // ═══════════════════════════════════════════════════════════
-// DÍA / NOCHE
+// DÍA / NOCHE Y CONTROL DE ILUMINACIÓN
 // ═══════════════════════════════════════════════════════════
-function updateDayNight(dt) {
-  if (world.dayAuto) world.timeOfDay = (world.timeOfDay + dt*0.002) % 1;
+function updateDayNight(dt, immediate = false) {
+  if (world.dayAuto && dt > 0) world.timeOfDay = (world.timeOfDay + dt*0.002) % 1;
   const angle = world.timeOfDay * Math.PI * 2 - Math.PI/2;
   const h = Math.sin(angle);
   sunLight.position.set(Math.cos(angle)*20, Math.max(2,h*25), 10);
-  sunLight.intensity = Math.max(0,h) * 2.5;
-  ambientLight.intensity = 0.15 + Math.max(0,h) * 1.2;
-  const dayC = new THREE.Color(0x87a9c5);
-  const duskC = new THREE.Color(0xff8040);
-  const nightC = new THREE.Color(0x0a1020);
-  let c;
-  if (h > 0.15) c = dayC.clone();
-  else if (h > -0.1) c = duskC.clone().lerp(dayC, (h+0.1)/0.25);
-  else c = nightC.clone();
-  scene.background.lerp(c, 0.03);
+  sunLight.intensity = Math.max(0.05, Math.abs(h)) * (world.sunIntensity ?? 2.5);
+  ambientLight.intensity = Math.max(0.1, (world.ambientIntensity ?? 1.4) * (0.35 + Math.max(0,h)*0.65));
+
+  _tmpColorA.setHex(world.background ?? 0x87a9c5);
+  _tmpColorB.setHex(0xff8040);
+  if (h < 0.15 && h > -0.1) {
+    _tmpColorA.lerp(_tmpColorB, 1 - Math.abs(h) / 0.15);
+  } else if (h <= -0.1) {
+    _tmpColorA.setHex(0x0a1020);
+  }
+  if (immediate) scene.background.copy(_tmpColorA);
+  else scene.background.lerp(_tmpColorA, 0.08);
   scene.fog.color.copy(scene.background);
   if ($('dayTime')) $('dayTime').value = world.timeOfDay;
 }
@@ -1706,62 +1885,136 @@ function updateDayNight(dt) {
 // ═══════════════════════════════════════════════════════════
 function updateTriggers(dt) {
   if (!player) return;
-  const playerBox = new THREE.Box3().setFromObject(player);
+  _tmpBoxA.setFromObject(player);
   const engine = getScriptEngine(dt);
-  for (const o of objects) {
-    if (!o.userData.isTrigger) continue;
-    const tBox = new THREE.Box3().setFromObject(o);
-    const inside = playerBox.intersectsBox(tBox);
-    if (inside !== o.userData.trigger.inside) {
-      o.userData.trigger.inside = inside;
-      const ev = inside ? 'enter' : 'exit';
-      try {
-        if (typeof o.userData.events?.[ev] === 'function') o.userData.events[ev].call(o, { player }, engine);
-        engine.emit(o, ev);
-      } catch (err) { logErr('Error trigger ' + o.name + ': ' + err.message); }
-    }
-  }
-  for (const o of objects) {
-    if (!o.userData.isCheckpoint) continue;
-    const d = player.position.distanceTo(o.position);
-    if (d < (o.userData.checkpointRadius||1.5) + 0.5 && activeCheckpoint !== o) {
-      if (activeCheckpoint) activeCheckpoint.material.color.set(0x29d0ff);
-      activeCheckpoint = o;
-      o.material.color.set(0x3ac47a);
-      logSys('Checkpoint: ' + o.name);
+  for (let i = 0; i < objects.length; i++) {
+    const o = objects[i];
+    if (o.userData.isTrigger) {
+      _tmpBoxB.setFromObject(o);
+      const inside = _tmpBoxA.intersectsBox(_tmpBoxB);
+      if (inside !== o.userData.trigger.inside) {
+        o.userData.trigger.inside = inside;
+        const ev = inside ? 'enter' : 'exit';
+        try {
+          if (typeof o.userData.events?.[ev] === 'function') o.userData.events[ev].call(o, { player }, engine);
+          engine.emit(o, ev);
+        } catch (err) { logErr('Error trigger ' + o.name + ': ' + err.message); }
+      }
+    } else if (o.userData.isCheckpoint) {
+      const d = player.position.distanceTo(o.position);
+      if (d < (o.userData.checkpointRadius||1.5) + 0.5 && activeCheckpoint !== o) {
+        if (activeCheckpoint) activeCheckpoint.material.color.set(0x29d0ff);
+        activeCheckpoint = o;
+        o.material.color.set(0x3ac47a);
+        logSys('Checkpoint: ' + o.name);
+      }
     }
   }
 }
 
 // ═══════════════════════════════════════════════════════════
-// SAVE / LOAD / UNDO
+// GUARDADO REAL Y CARGA EXACTA (SIN ALTERAR NADA AL CARGAR)
 // ═══════════════════════════════════════════════════════════
+function getSlotStorageKey(slotName = activeSaveSlot) {
+  return SAVE_STORAGE_PREFIX + slotName;
+}
+
 function serializeScene() {
-  return {
-    v: 1, world: { ...world },
-    camera: { p: camera.position.toArray(), t: controls.target.toArray() },
-    player: player ? objects.indexOf(player) : -1,
-    objects: objects.map(o => ({
-      prim: o.userData.primitive || null,
-      light: o.userData.lightType || null,
-      trigger: !!o.userData.isTrigger,
-      checkpoint: !!o.userData.isCheckpoint,
-      postVolume: !!o.userData.isPostVolume,
-      enemy: !!o.userData.isEnemy,
-      name: o.name,
-      p: o.position.toArray(),
-      r: [o.rotation.x, o.rotation.y, o.rotation.z],
-      s: o.scale.toArray(),
-      color: (o.userData.isLight ? o.userData.lightColor : o.material?.color?.getHex()) ?? null,
-      rough: o.material?.roughness ?? null,
-      metal: o.material?.metalness ?? null,
-      vis: o.visible,
-      noCol: !!o.userData.noCollision,
-      phys: o.userData.physics ? { e:o.userData.physics.enabled, m:o.userData.physics.mass, g:o.userData.physics.useGravity } : null,
-      script: o.userData.scriptSource || null,
-      lightI: o.userData.lightIntensity || null,
-      postSettings: o.userData.postSettings || null
+  const selectedIndex = selected ? objects.indexOf(selected) : -1;
+  const playerIndex = player ? objects.indexOf(player) : -1;
+  const activeCheckpointIndex = activeCheckpoint ? objects.indexOf(activeCheckpoint) : -1;
+
+  const serializedLinks = scriptLinks
+    .map(l => ({
+      from: objects.indexOf(l.from),
+      to: objects.indexOf(l.to),
+      event: l.event
     }))
+    .filter(l => l.from >= 0 && l.to >= 0);
+
+  return {
+    format: 'T3DS_SCENE',
+    v: 2,
+    savedAt: new Date().toISOString(),
+    cubeCount,
+    selectedIndex,
+    playerIndex,
+    activeCheckpointIndex,
+    tool: {
+      mode: transform ? transform.getMode() : 'translate',
+      snapOn,
+      localSpace
+    },
+    world: {
+      timeOfDay: world.timeOfDay,
+      dayAuto: !!world.dayAuto,
+      bloom: bloomPass ? bloomPass.strength : world.bloom,
+      vignette: vignettePass ? vignettePass.uniforms.intensity.value : world.vignette,
+      quality: world.quality,
+      sunColor: sunLight ? sunLight.color.getHex() : (world.sunColor ?? 0xffffff),
+      sunIntensity: sunLight ? sunLight.intensity : (world.sunIntensity ?? 2.5),
+      ambientColor: ambientLight ? ambientLight.color.getHex() : (world.ambientColor ?? 0xffffff),
+      ambientIntensity: ambientLight ? ambientLight.intensity : (world.ambientIntensity ?? 1.4),
+      shadowsEnabled: world.shadowsEnabled !== false,
+      fogColor: scene?.fog ? scene.fog.color.getHex() : (world.fogColor ?? 0x87a9c5),
+      fogNear: scene?.fog ? scene.fog.near : (world.fogNear ?? 45),
+      fogFar: scene?.fog ? scene.fog.far : (world.fogFar ?? 180),
+      background: scene?.background instanceof THREE.Color ? scene.background.getHex() : (world.background ?? 0x87a9c5)
+    },
+    render: { ...P1 },
+    physicsConfig: {
+      gravity: physicsWorld.gravity
+    },
+    camera: {
+      p: camera.position.toArray(),
+      r: [camera.rotation.x, camera.rotation.y, camera.rotation.z],
+      t: controls.target.toArray()
+    },
+    scriptLinks: serializedLinks,
+    assets: importedAssets.map(a => ({ ...a })),
+    objects: objects.map(o => {
+      const mesh = o.isMesh ? o : o.getObjectByProperty('isMesh', true);
+      const mat = mesh?.material;
+      const terrainPositions = o.userData.isTerrain && o.geometry?.attributes?.position
+        ? Array.from(o.geometry.attributes.position.array)
+        : null;
+      const splinePts = o.isLine && o.geometry?.attributes?.position
+        ? Array.from(o.geometry.attributes.position.array)
+        : null;
+
+      return {
+        prim: o.userData.primitive || null,
+        geoParams: o.userData.geoParams ? { ...o.userData.geoParams } : null,
+        light: o.userData.lightType || null,
+        lightDist: o.userData.lightDistance ?? (o.distance ?? 20),
+        lightCastShadow: o.isLight ? !!o.castShadow : false,
+        trigger: !!o.userData.isTrigger,
+        checkpoint: !!o.userData.isCheckpoint,
+        checkpointRadius: o.userData.checkpointRadius ?? 1.5,
+        postVolume: !!o.userData.isPostVolume,
+        enemy: !!o.userData.isEnemy,
+        terrain: !!o.userData.isTerrain,
+        terrainPositions,
+        spline: !!o.isLine,
+        splinePositions: splinePts,
+        noCol: !!o.userData.noCollision,
+        isPlayer: !!o.userData.isPlayer,
+        name: o.name,
+        p: o.position.toArray(),
+        r: [o.rotation.x, o.rotation.y, o.rotation.z],
+        s: o.scale.toArray(),
+        color: (o.userData.isLight ? o.userData.lightColor : mat?.color?.getHex()) ?? null,
+        rough: mat?.roughness ?? null,
+        metal: mat?.metalness ?? null,
+        vis: o.visible,
+        phys: o.userData.physics
+          ? { e: !!o.userData.physics.enabled, m: o.userData.physics.mass ?? 1, g: o.userData.physics.useGravity ?? true }
+          : null,
+        script: o.userData.scriptSource || null,
+        lightI: o.userData.lightIntensity ?? (o.isLight ? o.intensity : null),
+        postSettings: o.userData.postSettings ? { ...o.userData.postSettings } : null
+      };
+    })
   };
 }
 
@@ -1770,89 +2023,303 @@ function snapshot() {
   try {
     history = history.slice(0, hIndex+1);
     history.push(JSON.stringify(serializeScene()));
-    if (history.length > 50) history.shift();
+    if (history.length > 40) history.shift();
     hIndex = history.length - 1;
   } catch(e) {}
 }
 
 function undo() {
-  if (hIndex > 0) { hIndex--; restoreScene(JSON.parse(history[hIndex])); logSys('Deshacer'); }
+  if (hIndex > 0) { hIndex--; restoreScene(JSON.parse(history[hIndex]), { silent: true }); logSys('Deshacer'); }
 }
 function redo() {
-  if (hIndex < history.length-1) { hIndex++; restoreScene(JSON.parse(history[hIndex])); logSys('Rehacer'); }
+  if (hIndex < history.length-1) { hIndex++; restoreScene(JSON.parse(history[hIndex]), { silent: true }); logSys('Rehacer'); }
 }
 
-function restoreScene(data) {
+function restoreScene(data, opts = {}) {
+  if (!data || !Array.isArray(data.objects)) {
+    logErr('Datos de escena inválidos');
+    return;
+  }
+
   for (const o of [...objects]) {
     scene.remove(o);
     o.traverse(c => {
-      if (c.isMesh) {
+      if (c.isMesh || c.isLine) {
         c.geometry?.dispose();
         if (Array.isArray(c.material)) c.material.forEach(m => m.dispose());
         else c.material?.dispose();
       }
     });
   }
-  objects = []; selected = null; player = null;
+
+  objects = [];
+  enemies = [];
+  scriptLinks = [];
+  selected = null;
+  player = null;
+  activeCheckpoint = null;
+  terrainMesh = null;
+  splineObj = null;
+  splinePoints = [];
   transform.detach();
-  data.objects.forEach(d => {
+
+  if (typeof data.cubeCount === 'number') {
+    cubeCount = data.cubeCount;
+  }
+
+  if (data.world) {
+    Object.assign(world, data.world);
+  }
+  if (data.render) {
+    Object.assign(P1, data.render);
+    ssaoPass.enabled = !!P1.ssao;
+    ssrPass.enabled = !!P1.ssr;
+    smaaPass.enabled = !!P1.smaa;
+    afterimagePass.enabled = !!P1.motionBlur;
+  }
+  if (data.physicsConfig && typeof data.physicsConfig.gravity === 'number') {
+    physicsWorld.gravity = data.physicsConfig.gravity;
+  }
+
+  data.objects.forEach((d, idx) => {
     let o;
-    if (d.light) o = createLight(d.light, d.color||0xffffff, d.lightI||20);
-    else if (d.trigger) o = createTrigger();
-    else if (d.checkpoint) o = createCheckpoint();
-    else if (d.postVolume) o = createPostVolume();
-    else o = createPrimitive(d.prim||'cube', new V3(...d.p));
-    o.name = d.name;
-    o.position.fromArray(d.p);
-    o.rotation.set(d.r[0], d.r[1], d.r[2]);
-    o.scale.fromArray(d.s);
-    o.visible = d.vis;
+    if (d.light) {
+      o = createLight(d.light, d.color ?? 0xffffff, d.lightI ?? 20, {
+        name: d.name,
+        distance: d.lightDist ?? 20,
+        castShadow: !!d.lightCastShadow,
+        silentSelect: true,
+        skipRender: true
+      });
+    } else if (d.trigger) {
+      o = createTrigger(4, 3, 4, { name: d.name, silentSelect: true, skipRender: true });
+    } else if (d.checkpoint) {
+      o = createCheckpoint(new V3(...(d.p || [0,1,0])), { name: d.name, radius: d.checkpointRadius ?? 1.5, silentSelect: true, skipRender: true });
+    } else if (d.postVolume) {
+      o = createPostVolume(8, 5, 8, { name: d.name, silentSelect: true, skipRender: true });
+    } else if (d.terrain && Array.isArray(d.terrainPositions)) {
+      const segs = Math.max(1, Math.round(Math.sqrt(d.terrainPositions.length / 3) - 1));
+      const geo = new THREE.PlaneGeometry(50, 50, segs, segs);
+      geo.rotateX(-Math.PI / 2);
+      const posAttr = geo.attributes.position;
+      for (let i = 0; i < posAttr.array.length && i < d.terrainPositions.length; i++) {
+        posAttr.array[i] = d.terrainPositions[i];
+      }
+      posAttr.needsUpdate = true;
+      geo.computeVertexNormals();
+      const mat = new THREE.MeshStandardMaterial({ color: d.color ?? 0x5a8f3d, roughness: d.rough ?? 0.9, metalness: d.metal ?? 0 });
+      o = new THREE.Mesh(geo, mat);
+      o.name = d.name || ('Terreno.' + (idx + 1));
+      o.userData.isTerrain = true;
+      o.userData.physics = { enabled: false, mass: 1, useGravity: true, velocity: new V3() };
+      scene.add(o);
+      registerObject(o, { skipRender: true });
+      terrainMesh = o;
+    } else if (d.spline && Array.isArray(d.splinePositions) && d.splinePositions.length >= 6) {
+      const pts = [];
+      for (let i = 0; i < d.splinePositions.length; i += 3) {
+        pts.push(new V3(d.splinePositions[i], d.splinePositions[i+1], d.splinePositions[i+2]));
+      }
+      const geo = new THREE.BufferGeometry().setFromPoints(pts);
+      const mat = new THREE.LineBasicMaterial({ color: d.color ?? 0xffaa00, linewidth: 2 });
+      o = new THREE.Line(geo, mat);
+      o.name = d.name || ('Spline.' + (idx + 1));
+      scene.add(o);
+      registerObject(o, { skipRender: true });
+      splineObj = o;
+      splinePoints = pts;
+    } else {
+      o = createPrimitive(d.prim || 'cube', new V3(...(d.p || [0,1,0])), {
+        name: d.name,
+        geoParams: d.geoParams || undefined,
+        color: d.color ?? undefined,
+        rough: d.rough ?? undefined,
+        metal: d.metal ?? undefined,
+        skipDefaultRot: true,
+        noIncrement: true,
+        silentSelect: true,
+        skipRender: true
+      });
+    }
+
+    o.name = d.name || o.name;
+    if (Array.isArray(d.p)) o.position.fromArray(d.p);
+    if (Array.isArray(d.r)) o.rotation.set(d.r[0], d.r[1], d.r[2]);
+    if (Array.isArray(d.s)) o.scale.fromArray(d.s);
+    o.visible = d.vis !== undefined ? !!d.vis : true;
+
     if (d.noCol) o.userData.noCollision = true;
-    if (d.color !== null && d.color !== undefined && o.material) o.material.color.setHex(d.color);
-    if (d.rough !== null && o.material) o.material.roughness = d.rough;
-    if (d.metal !== null && o.material) o.material.metalness = d.metal;
-    if (d.phys) o.userData.physics = { enabled:d.phys.e, mass:d.phys.m, useGravity:d.phys.g, velocity:new V3() };
-    if (d.postSettings) o.userData.postSettings = d.postSettings;
+    if (d.enemy) {
+      o.userData.isEnemy = true;
+      o.userData.aiState = 'patrol';
+      enemies.push(o);
+    }
+
+    const mesh = o.isMesh ? o : o.getObjectByProperty('isMesh', true);
+    if (d.color !== null && d.color !== undefined) {
+      if (o.userData.isLight) {
+        o.userData.lightColor = d.color;
+        if (o.color) o.color.setHex(d.color);
+        const helper = o.children.find(c => c.userData.isEditorHelper);
+        if (helper?.material?.color) helper.material.color.setHex(d.color);
+      } else if (mesh?.material?.color) {
+        mesh.material.color.setHex(d.color);
+      }
+    }
+    if (d.rough !== null && d.rough !== undefined && mesh?.material && 'roughness' in mesh.material) {
+      mesh.material.roughness = d.rough;
+    }
+    if (d.metal !== null && d.metal !== undefined && mesh?.material && 'metalness' in mesh.material) {
+      mesh.material.metalness = d.metal;
+    }
+    if (d.lightI !== null && d.lightI !== undefined && o.isLight) {
+      o.intensity = d.lightI;
+      o.userData.lightIntensity = d.lightI;
+    }
+    if (d.lightDist !== undefined && 'distance' in o) {
+      o.distance = d.lightDist;
+      o.userData.lightDistance = d.lightDist;
+    }
+    if (d.phys) {
+      o.userData.physics = { enabled: !!d.phys.e, mass: d.phys.m ?? 1, useGravity: d.phys.g ?? true, velocity: new V3() };
+    }
+    if (d.postSettings) {
+      o.userData.postSettings = { ...d.postSettings };
+    }
     if (d.script) {
       try {
         o.userData.compiledScript = new Function('engine','object','THREE', d.script);
         o.userData.scriptSource = d.script;
-      } catch(e) { logErr('Restore script: ' + e.message); }
+      } catch(e) { logErr('Restore script en ' + o.name + ': ' + e.message); }
     }
   });
-  if (data.world) Object.assign(world, data.world);
-  if (data.camera) { camera.position.fromArray(data.camera.p); controls.target.fromArray(data.camera.t); controls.update(); }
-  renderOutliner(); buildInspector(); renderScriptOutliner();
+
+  if (Array.isArray(data.scriptLinks)) {
+    scriptLinks = data.scriptLinks
+      .map(l => ({
+        from: objects[l.from],
+        to: objects[l.to],
+        event: l.event || 'activar'
+      }))
+      .filter(l => l.from && l.to);
+  }
+
+  if (Array.isArray(data.assets)) {
+    importedAssets = data.assets.map(a => ({ ...a }));
+    renderAssets();
+  }
+
+  if (typeof data.playerIndex === 'number' && objects[data.playerIndex]) {
+    player = objects[data.playerIndex];
+    player.userData.isPlayer = true;
+  }
+  if (typeof data.activeCheckpointIndex === 'number' && objects[data.activeCheckpointIndex]) {
+    activeCheckpoint = objects[data.activeCheckpointIndex];
+  }
+
+  const bgHex = data.world?.background ?? data.world?.fogColor ?? 0x87a9c5;
+  const fogHex = data.world?.fogColor ?? bgHex;
+  scene.background = new THREE.Color(bgHex);
+  scene.fog = new THREE.Fog(
+    fogHex,
+    data.world?.fogNear ?? 45,
+    data.world?.fogFar ?? 180
+  );
+  if (bloomPass && data.world?.bloom !== undefined) bloomPass.strength = data.world.bloom;
+  if (vignettePass && data.world?.vignette !== undefined) vignettePass.uniforms.intensity.value = data.world.vignette;
+  if (sunLight) {
+    if (data.world?.sunColor !== undefined) sunLight.color.setHex(data.world.sunColor);
+    if (data.world?.sunIntensity !== undefined) sunLight.intensity = data.world.sunIntensity;
+  }
+  if (ambientLight) {
+    if (data.world?.ambientColor !== undefined) ambientLight.color.setHex(data.world.ambientColor);
+    if (data.world?.ambientIntensity !== undefined) ambientLight.intensity = data.world.ambientIntensity;
+  }
+  applyShadowsEnabled(data.world?.shadowsEnabled !== false);
+  syncWorldUI();
+
+  if (data.camera) {
+    if (Array.isArray(data.camera.t)) controls.target.fromArray(data.camera.t);
+    if (Array.isArray(data.camera.p)) camera.position.fromArray(data.camera.p);
+    controls.update();
+    if (Array.isArray(data.camera.r)) {
+      camera.rotation.order = 'YXZ';
+      camera.rotation.set(data.camera.r[0], data.camera.r[1], data.camera.r[2]);
+    }
+  }
+
+  if (data.tool?.mode) setTool(data.tool.mode);
+
+  if (typeof data.selectedIndex === 'number' && objects[data.selectedIndex]) {
+    selectObject(objects[data.selectedIndex]);
+  } else {
+    deselect();
+  }
+
+  renderOutliner();
+  renderScriptOutliner();
   $('objectCount').textContent = objects.length + ' objetos';
+  if ($('aiCount')) $('aiCount').textContent = enemies.length;
+  if (!opts.silent) logSys('Escena cargada sin cambios');
 }
 
-function saveSceneToStorage() {
+function saveSceneToStorage(slot = activeSaveSlot) {
   try {
-    localStorage.setItem('t3ds_scene', JSON.stringify(serializeScene()));
-    logSys('Escena guardada');
+    activeSaveSlot = slot;
+    localStorage.setItem(ACTIVE_SLOT_KEY, activeSaveSlot);
+    const payload = JSON.stringify(serializeScene());
+    localStorage.setItem(getSlotStorageKey(activeSaveSlot), payload);
+    localStorage.setItem('t3ds_scene', payload);
+    logSys(`Escena guardada en ${activeSaveSlot}`);
     $('status').textContent = 'GUARDADO';
     setTimeout(() => { if (!isPlaying) $('status').textContent = 'EDITOR'; }, 1500);
   } catch(e) { logErr('No se pudo guardar: ' + e.message); }
 }
 
-function loadSceneFromStorage() {
+function loadSceneFromStorage(slot = activeSaveSlot) {
   try {
-    const s = localStorage.getItem('t3ds_scene');
-    if (!s) { logWarn('No hay escena guardada'); return; }
+    const key = getSlotStorageKey(slot);
+    const s = localStorage.getItem(key) || localStorage.getItem('t3ds_scene');
+    if (!s) { logWarn('No hay escena guardada en ' + slot); return; }
     restoreScene(JSON.parse(s));
-    logSys('Escena cargada');
     snapshot();
   } catch(e) { logErr('No se pudo cargar: ' + e.message); }
 }
 
+function saveSceneToFile() {
+  const json = JSON.stringify(serializeScene(), null, 2);
+  downloadFile(`${activeSaveSlot || 'escena'}.t3d.json`, json, 'application/json');
+  logSys('Archivo de escena guardado en disco');
+}
+
+function handleSceneFileLoad(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      restoreScene(parsed);
+      localStorage.setItem(getSlotStorageKey(activeSaveSlot), JSON.stringify(serializeScene()));
+      snapshot();
+      logSys('Archivo cargado: ' + file.name);
+    } catch (err) {
+      logErr('Error al leer archivo de escena: ' + err.message);
+    }
+    event.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
 function newScene() {
   for (const o of [...objects]) scene.remove(o);
-  objects = []; selected = null; player = null;
+  objects = []; enemies = []; scriptLinks = []; selected = null; player = null; activeCheckpoint = null;
+  cubeCount = 0;
   transform.detach();
   camera.position.set(8,7,10);
   controls.target.set(0,1,0); controls.update();
-  createPrimitive('cube'); createLight('point');
-  renderOutliner(); buildInspector(); snapshot();
+  initDefaultScene();
+  renderOutliner(); renderScriptOutliner(); buildInspector(); snapshot();
 }
 
 function exportSceneJSON() {
@@ -2012,10 +2479,9 @@ function getScriptEngine(dt = 0) {
       }
       player = object;
       object.userData.isPlayer = true;
-      const bounds = new THREE.Box3().setFromObject(object);
-      const size = bounds.getSize(new V3());
-      object.userData.eyeOffset = Math.max(0.5, size.y * 0.35);
-      object.userData.halfHeight = Math.max(0.3, size.y/2);
+      _tmpBoxA.setFromObject(object).getSize(_tmpSize);
+      object.userData.eyeOffset = Math.max(0.5, _tmpSize.y * 0.35);
+      object.userData.halfHeight = Math.max(0.3, _tmpSize.y * 0.5);
       object.userData.isGrounded = true;
       object.userData.physics = { enabled:false, mass:1, useGravity:false, velocity:new V3() };
       logSys('Jugador: ' + object.name);
@@ -2034,7 +2500,8 @@ function getScriptEngine(dt = 0) {
       object.userData.events[event] = cb;
     },
     emit: (from, event, data) => {
-      for (const link of scriptLinks) {
+      for (let i = 0; i < scriptLinks.length; i++) {
+        const link = scriptLinks[i];
         if (link.from === from && link.event === event) {
           const cb = link.to.userData.events?.[event];
           if (typeof cb === 'function') cb.call(link.to, data, getScriptEngine(dt));
@@ -2068,7 +2535,7 @@ function appendConsole(msg, cls='') {
   line.className = 'log-line ' + cls;
   line.textContent = msg;
   out.appendChild(line);
-  if (out.children.length > 500) out.firstChild.remove();
+  if (out.children.length > 300) out.firstChild.remove();
   out.parentElement.scrollTop = out.parentElement.scrollHeight;
   $('consoleCount').textContent = out.children.length;
   if (cls === 'err') {
@@ -2229,7 +2696,8 @@ function createScriptLink() {
 // ═══════════════════════════════════════════════════════════
 function initPlayScripts() {
   const engine = getScriptEngine(0);
-  for (const o of objects) {
+  for (let i = 0; i < objects.length; i++) {
+    const o = objects[i];
     o.userData.playSnapshot = {
       pos: o.position.clone(),
       rot: o.rotation.clone(),
@@ -2249,7 +2717,8 @@ function initPlayScripts() {
 }
 
 function cleanupPlayScripts() {
-  for (const o of objects) {
+  for (let i = 0; i < objects.length; i++) {
+    const o = objects[i];
     delete o.userData.update;
     delete o.userData.events;
     if (o.userData.playSnapshot) {
@@ -2412,8 +2881,9 @@ function runFrame(dt) {
   updateEnemies(dt);
 
   const engine = getScriptEngine(dt);
-  for (const o of objects) {
+  for (let i = 0; i < objects.length; i++) {
     if (!isPlaying || isPaused) break;
+    const o = objects[i];
     if (typeof o.userData.update === 'function') {
       try { o.userData.update.call(o, dt, elapsedTime, engine); }
       catch(e) { logErr('Error script ' + o.name + ': ' + e.message); }
@@ -2433,7 +2903,8 @@ function updateDebugHelpers() {
   }
   if (!debugGroup) { debugGroup = new THREE.Group(); scene.add(debugGroup); }
   debugGroup.clear();
-  for (const o of objects) {
+  for (let i = 0; i < objects.length; i++) {
+    const o = objects[i];
     if (o.userData.isGround) continue;
     const color = o.userData.isTrigger?0xff00ff : o.userData.noCollision?0xffaa00 : 0x00ff88;
     debugGroup.add(new THREE.BoxHelper(o, color));
@@ -2472,10 +2943,10 @@ function resize() {
   renderer.setSize(w, h, false);
   composer?.setSize(w, h);
   labelRenderer?.setSize(w, h);
-  if (ssaoPass) ssaoPass.setSize(w, h);
-  if (smaaPass) smaaPass.setSize(w, h);
-  if (ssrPass) ssrPass.setSize(w, h);
-  if (afterimagePass) afterimagePass.setSize(w, h);
+  if (ssaoPass && ssaoPass.enabled) ssaoPass.setSize(w, h);
+  if (smaaPass && smaaPass.enabled) smaaPass.setSize(w, h);
+  if (ssrPass && ssrPass.enabled) ssrPass.setSize(w, h);
+  if (afterimagePass && afterimagePass.enabled) afterimagePass.setSize(w, h);
 }
 
 function exitProgram() {
@@ -2498,6 +2969,7 @@ Editor:
   C              Consola
   F3 / F4 / F6   Debug / Stats / Profiler
   F5             Play / Stop
+  Ctrl+S / Ctrl+O Guardar / Cargar escena
   Click derecho  Poner decal
   Ctrl+Click     Crear LOD
 
@@ -2534,6 +3006,7 @@ PACK 4 (Herramientas):
   Spline tool (curvas)
 
 PACK 5 (Motor):
+  Guardado real (ranuras + .json) y restauración fiel
   Export .html autocontenido
   Profiler (F6)
   Stats.js (F4)`);
@@ -2562,8 +3035,8 @@ function buildRenderPanel() {
       <div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>EFECTOS</div>
       <div class="section-body">
         <div class="field"><label>SSR (reflejos)</label><input type="checkbox" id="rSSR"></div>
-        <div class="field"><label>SSAO</label><input type="checkbox" id="rSSAO" checked></div>
-        <div class="field"><label>SMAA</label><input type="checkbox" id="rSMAA" checked></div>
+        <div class="field"><label>SSAO</label><input type="checkbox" id="rSSAO"></div>
+        <div class="field"><label>SMAA</label><input type="checkbox" id="rSMAA"></div>
         <div class="field"><label>Motion Blur</label><input type="checkbox" id="rMB"></div>
         <div class="field"><label>Bloom</label><input type="range" id="rBloom" min="0" max="2" step="0.05" value="0.35"></div>
         <div class="field"><label>Viñeta</label><input type="range" id="rVig" min="0" max="1" step="0.05" value="0.5"></div>
@@ -2576,11 +3049,6 @@ function buildRenderPanel() {
         <div class="field"><label>Culling frustum</label><input type="checkbox" id="rCull" checked></div>
         <button class="full" id="rCreatePV">+ Post-Process Volume</button>
         <button class="full" id="rClearDecals">Limpiar decals</button>
-        <div style="font-size:10px;color:var(--text-dim);margin-top:6px;line-height:1.5">
-          <b style="color:#29d0ff">Click derecho</b> en viewport = decal<br>
-          <b style="color:#29d0ff">Shift+RMB</b> = sangre<br>
-          <b style="color:#29d0ff">Ctrl+Click</b> en objeto = crear LOD
-        </div>
       </div>
     </div>
     <div class="section">
@@ -2593,8 +3061,8 @@ function buildRenderPanel() {
   $('rSSAO').onchange = e => { P1.ssao = e.target.checked; ssaoPass.enabled = P1.ssao; };
   $('rSMAA').onchange = e => { P1.smaa = e.target.checked; smaaPass.enabled = P1.smaa; };
   $('rMB').onchange = e => { P1.motionBlur = e.target.checked; afterimagePass.enabled = P1.motionBlur; };
-  $('rBloom').oninput = e => bloomPass.strength = num(e.target.value);
-  $('rVig').oninput = e => vignettePass.uniforms.intensity.value = num(e.target.value);
+  $('rBloom').oninput = e => { world.bloom = num(e.target.value); bloomPass.strength = world.bloom; };
+  $('rVig').oninput = e => { world.vignette = num(e.target.value); vignettePass.uniforms.intensity.value = world.vignette; };
   $('rDecals').onchange = e => P1.decals = e.target.checked;
   $('rCull').onchange = e => P1.culling = e.target.checked;
   $('rCreatePV').onclick = () => { const v = createPostVolume(); selectObject(v); };
@@ -2607,20 +3075,23 @@ function buildRenderPanel() {
 
 function applyQuality(level) {
   world.quality = level;
-  P1.ssao = level !== 'low';
+  P1.ssao = level === 'ultra';
   P1.ssr = level === 'high' || level === 'ultra';
-  P1.smaa = level !== 'ultra';
-  P1.motionBlur = level === 'high' || level === 'ultra';
+  P1.smaa = level === 'ultra';
+  P1.motionBlur = level === 'ultra';
   ssaoPass.enabled = P1.ssao;
   ssrPass.enabled = P1.ssr;
   smaaPass.enabled = P1.smaa;
   afterimagePass.enabled = P1.motionBlur;
-  const pr = level === 'low' ? 1 : level === 'medium' ? 1.5 : 2;
+  const pr = level === 'low' ? 1 : level === 'medium' ? 1.25 : 1.5;
   renderer.setPixelRatio(Math.min(devicePixelRatio, pr));
+  const shadowRes = (level === 'high' || level === 'ultra') ? 2048 : 1024;
+  if (sunLight?.shadow) sunLight.shadow.mapSize.set(shadowRes, shadowRes);
   if ($('rSSR')) $('rSSR').checked = P1.ssr;
   if ($('rSSAO')) $('rSSAO').checked = P1.ssao;
   if ($('rSMAA')) $('rSMAA').checked = P1.smaa;
   if ($('rMB')) $('rMB').checked = P1.motionBlur;
+  resize();
   logSys('Calidad: ' + level.toUpperCase());
 }
 
@@ -2670,7 +3141,7 @@ function placeDecal(e) {
     decal.renderOrder = 1;
     scene.add(decal);
     decals.push(decal);
-    if (decals.length > 200) {
+    if (decals.length > 150) {
       const old = decals.shift();
       scene.remove(old); old.geometry?.dispose();
     }
@@ -2712,32 +3183,32 @@ function p1SimplifyGeom(geom, factor) {
   return g;
 }
 
-function createPostVolume(w=8, h=5, d=8) {
+function createPostVolume(w=8, h=5, d=8, opts = {}) {
   const g = new THREE.Mesh(
     new THREE.BoxGeometry(w,h,d),
     new THREE.MeshBasicMaterial({ color:0xffaa33, transparent:true, opacity:0.15, wireframe:true })
   );
   g.position.y = h/2;
-  g.name = 'PostVolume.' + (objects.length+1);
+  g.name = opts.name || ('PostVolume.' + (objects.length+1));
   g.userData.isPostVolume = true;
   g.userData.noCollision = true;
   g.userData.physics = { enabled:false, mass:1, useGravity:false, velocity:new V3() };
   g.userData.postSettings = { bloom:0.6, vignette:0.7, fogColor:0x330066, fogNear:10, fogFar:50 };
   scene.add(g);
-  objects.push(g);
-  renderOutliner();
-  logSys('Post-Volume creado: ' + g.name);
+  registerObject(g, { skipRender: opts.skipRender });
+  if (!opts.skipRender) logSys('Post-Volume creado: ' + g.name);
   return g;
 }
 
 function updatePostVolumes(dt) {
   if (!isPlaying || !player) return;
   let inside = null;
-  const pb = new THREE.Box3().setFromObject(player);
-  for (const o of objects) {
+  _tmpBoxA.setFromObject(player);
+  for (let i = 0; i < objects.length; i++) {
+    const o = objects[i];
     if (!o.userData.isPostVolume) continue;
-    const ob = new THREE.Box3().setFromObject(o);
-    if (pb.intersectsBox(ob)) { inside = o; break; }
+    _tmpBoxB.setFromObject(o);
+    if (_tmpBoxA.intersectsBox(_tmpBoxB)) { inside = o; break; }
   }
   if (inside !== P1.activeVolume) {
     P1.activeVolume = inside;
@@ -2746,7 +3217,7 @@ function updatePostVolumes(dt) {
     const lerp = Math.min(1, dt*2);
     bloomPass.strength += (tgt.bloom - bloomPass.strength) * lerp;
     vignettePass.uniforms.intensity.value += (tgt.vignette - vignettePass.uniforms.intensity.value) * lerp;
-    scene.fog.color.lerp(new THREE.Color(tgt.fogColor), lerp);
+    scene.fog.color.lerp(_tmpColorA.setHex(tgt.fogColor), lerp);
     scene.fog.near += (tgt.fogNear - scene.fog.near) * lerp;
     scene.fog.far += (tgt.fogFar - scene.fog.far) * lerp;
   }
@@ -2760,11 +3231,12 @@ function updateCulling() {
   _projMat.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
   _frustum.setFromProjectionMatrix(_projMat);
   let vis = 0, cull = 0;
-  for (const o of objects) {
+  for (let i = 0; i < objects.length; i++) {
+    const o = objects[i];
     if (o.userData.isGround || o.userData.isLight || o.userData.isTrigger || o.userData.isPostVolume) continue;
     if (o === selected) { o.visible = true; vis++; continue; }
-    const box = new THREE.Box3().setFromObject(o);
-    if (_frustum.intersectsBox(box)) { o.visible = true; vis++; }
+    _tmpBoxA.setFromObject(o);
+    if (_frustum.intersectsBox(_tmpBoxA)) { o.visible = true; vis++; }
     else { o.visible = false; cull++; }
   }
   const el = $('rStats');
@@ -2804,13 +3276,6 @@ function buildPhysicsPanel() {
         <button class="full" id="phFracture">Fracturar selección</button>
       </div>
     </div>
-    <div class="section">
-      <div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>INFO</div>
-      <div class="section-body" style="font-size:10px;color:var(--text-dim);line-height:1.5">
-        Cuerpos activos: <span id="phCount">0</span><br>
-        Los cuerpos con física activada caen con gravedad y rebotan.
-      </div>
-    </div>
   `;
   $('phGrav').oninput = e => physicsWorld.gravity = num(e.target.value);
   $('phSpawnBoxes').onclick = spawnPhysicsBoxes;
@@ -2829,13 +3294,16 @@ function spawnPhysicsBoxes() {
       Math.random()*4 - 2,
       5 + i * 2,
       Math.random()*4 - 2
-    ));
+    ), { silentSelect: true, skipRender: true });
     box.scale.setScalar(0.4 + Math.random() * 0.4);
     box.userData.physics = {
       enabled: true, mass: 1, useGravity: true, velocity: new V3()
     };
     box.material.color.setHSL(Math.random(), 0.7, 0.5);
   }
+  renderOutliner();
+  renderScriptOutliner();
+  $('objectCount').textContent = objects.length + ' objetos';
   logSys('10 cajas físicas soltadas');
 }
 
@@ -2844,7 +3312,7 @@ function createRagdoll() {
   body.name = 'Ragdoll.' + (objects.length+1);
   const parts = [
     { name:'torso', geo:new THREE.BoxGeometry(0.6, 1, 0.4), pos:new V3(0, 1.5, 0) },
-    { name:'head', geo:new THREE.SphereGeometry(0.3, 16, 12), pos:new V3(0, 2.3, 0) },
+    { name:'head', geo:new THREE.SphereGeometry(0.3, 12, 10), pos:new V3(0, 2.3, 0) },
     { name:'armL', geo:new THREE.BoxGeometry(0.2, 0.8, 0.2), pos:new V3(-0.5, 1.5, 0) },
     { name:'armR', geo:new THREE.BoxGeometry(0.2, 0.8, 0.2), pos:new V3(0.5, 1.5, 0) },
     { name:'legL', geo:new THREE.BoxGeometry(0.25, 0.9, 0.25), pos:new V3(-0.2, 0.5, 0) },
@@ -2864,16 +3332,15 @@ function createRagdoll() {
 
 function fractureObject(obj) {
   if (!obj || !obj.isMesh) return;
-  const box = new THREE.Box3().setFromObject(obj);
-  const size = box.getSize(new V3());
+  _tmpBoxA.setFromObject(obj).getSize(_tmpSize);
   const pieces = 6 + Math.floor(Math.random() * 6);
   for (let i = 0; i < pieces; i++) {
     const p = obj.clone();
     p.scale.multiplyScalar(0.3 + Math.random() * 0.3);
     p.position.copy(obj.position).add(new V3(
-      (Math.random()-0.5) * size.x,
-      (Math.random()-0.5) * size.y,
-      (Math.random()-0.5) * size.z
+      (Math.random()-0.5) * _tmpSize.x,
+      (Math.random()-0.5) * _tmpSize.y,
+      (Math.random()-0.5) * _tmpSize.z
     ));
     p.userData.physics = { enabled:true, mass:0.5, useGravity:true, velocity:new V3((Math.random()-0.5)*5, Math.random()*3, (Math.random()-0.5)*5) };
     scene.add(p);
@@ -2913,7 +3380,6 @@ function buildAIPanel() {
     <div class="section">
       <div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>INFO</div>
       <div class="section-body" style="font-size:10px;color:var(--text-dim);line-height:1.5">
-        Los enemigos usan A* para rodear obstáculos y perseguir al jugador.<br>
         Enemigos activos: <span id="aiCount">0</span>
       </div>
     </div>
@@ -2939,13 +3405,14 @@ function buildNavMesh() {
     visual: null
   };
   const half = size / 2;
-  for (const o of objects) {
+  for (let i = 0; i < objects.length; i++) {
+    const o = objects[i];
     if (o.userData.isGround || o.userData.isTrigger || o.userData.isLight || o.userData.isPostVolume) continue;
-    const box = new THREE.Box3().setFromObject(o);
-    const minX = Math.floor((box.min.x + half) / cell);
-    const maxX = Math.ceil((box.max.x + half) / cell);
-    const minZ = Math.floor((box.min.z + half) / cell);
-    const maxZ = Math.ceil((box.max.z + half) / cell);
+    _tmpBoxA.setFromObject(o);
+    const minX = Math.floor((_tmpBoxA.min.x + half) / cell);
+    const maxX = Math.ceil((_tmpBoxA.max.x + half) / cell);
+    const minZ = Math.floor((_tmpBoxA.min.z + half) / cell);
+    const maxZ = Math.ceil((_tmpBoxA.max.z + half) / cell);
     for (let x = minX; x < maxX; x++) {
       for (let z = minZ; z < maxZ; z++) {
         navGrid.blocked.add(x + ',' + z);
@@ -2954,16 +3421,14 @@ function buildNavMesh() {
   }
   if (!navGrid.visual) {
     const geo = new THREE.BufferGeometry();
-    const free = [];
+    const positions = [];
     for (let x = 0; x < navGrid.dim; x++) {
       for (let z = 0; z < navGrid.dim; z++) {
-        const wx = x * cell - half + cell/2;
-        const wz = z * cell - half + cell/2;
-        if (!navGrid.blocked.has(x + ',' + z)) free.push({ x, z, wx, wz });
+        if (!navGrid.blocked.has(x + ',' + z)) {
+          positions.push(x * cell - half + cell/2, 0.05, z * cell - half + cell/2);
+        }
       }
     }
-    const positions = [];
-    free.forEach(f => { positions.push(f.wx, 0.05, f.wz); });
     geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
     const mat = new THREE.PointsMaterial({ color: 0x00ff88, size: 0.3, transparent: true, opacity: 0.4 });
     navGrid.visual = new THREE.Points(geo, mat);
@@ -3015,8 +3480,7 @@ function findPath(start, end) {
     [[-1,0],[1,0],[0,-1],[0,1]].forEach(([dx, dz]) => {
       const nx = cur.x + dx, nz = cur.z + dz;
       const nk = key(nx, nz);
-      if (closed.has(nk)) return;
-      if (navGrid.blocked.has(nk)) return;
+      if (closed.has(nk) || navGrid.blocked.has(nk)) return;
       if (nx < 0 || nz < 0 || nx >= navGrid.dim || nz >= navGrid.dim) return;
       open.push({ x:nx, z:nz, g:cur.g+1, h:Math.abs(ex-nx)+Math.abs(ez-nz), parent:cur });
     });
@@ -3035,9 +3499,7 @@ function spawnEnemy(pos) {
   enemy.userData.isEnemy = true;
   enemy.userData.physics = { enabled:false, mass:1, useGravity:false, velocity:new V3() };
   enemy.userData.aiState = 'patrol';
-  enemy.userData.patrolTarget = null;
   enemy.userData.path = null;
-  enemy.userData.pathIndex = 0;
   enemy.userData.lastPathTime = 0;
   scene.add(enemy);
   registerObject(enemy);
@@ -3050,7 +3512,8 @@ function spawnEnemy(pos) {
 function updateEnemies(dt) {
   if (!player) return;
   const now = performance.now();
-  for (const e of enemies) {
+  for (let i = 0; i < enemies.length; i++) {
+    const e = enemies[i];
     if (!e.userData.isEnemy) continue;
     const dToPlayer = e.position.distanceTo(player.position);
     if (dToPlayer < 20) e.userData.aiState = 'chase';
@@ -3059,8 +3522,7 @@ function updateEnemies(dt) {
     if (e.userData.aiState === 'chase') {
       if (now - e.userData.lastPathTime > 500 || !e.userData.path) {
         e.userData.lastPathTime = now;
-        if (navGrid) e.userData.path = findPath(e.position, player.position);
-        else e.userData.path = null;
+        e.userData.path = navGrid ? findPath(e.position, player.position) : null;
       }
       if (!e.userData.path) {
         const dx = player.position.x - e.position.x;
@@ -3106,12 +3568,9 @@ function buildToolsPanel() {
       <div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>TERRENO</div>
       <div class="section-body">
         <div class="field"><label>Tamaño</label><input type="number" id="tlSize" value="50"></div>
-        <div class="field"><label>Segmentos</label><input type="number" id="tlSegs" value="50"></div>
+        <div class="field"><label>Segmentos</label><input type="number" id="tlSegs" value="40"></div>
         <button class="full" id="tlCreate">Crear terreno</button>
         <button class="full" id="tlSculpt">Modo Sculpt (${sculptMode?'ON':'OFF'})</button>
-        <div style="font-size:10px;color:var(--text-dim);margin-top:4px">
-          En sculpt: click izquierdo = subir, derecho = bajar
-        </div>
       </div>
     </div>
     <div class="section">
@@ -3126,9 +3585,6 @@ function buildToolsPanel() {
       <div class="section-body">
         <button class="full" id="tlSplineMode">Modo Spline (${splineMode?'ON':'OFF'})</button>
         <button class="full" id="tlSplineClear">Limpiar spline</button>
-        <div style="font-size:10px;color:var(--text-dim);margin-top:4px">
-          Click en viewport añade puntos. Shift+Click finaliza.
-        </div>
       </div>
     </div>
   `;
@@ -3146,14 +3602,13 @@ function buildToolsPanel() {
 
 function createTerrain() {
   const size = num($('tlSize').value) || 50;
-  const segs = num($('tlSegs').value) || 50;
+  const segs = Math.min(80, num($('tlSegs').value) || 40);
   const geo = new THREE.PlaneGeometry(size, size, segs, segs);
   geo.rotateX(-Math.PI/2);
   const pos = geo.attributes.position;
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i), z = pos.getZ(i);
-    const h = Math.sin(x*0.2) * Math.cos(z*0.2) * 1.5 +
-              Math.sin(x*0.5 + z*0.3) * 0.5;
+    const h = Math.sin(x*0.2) * Math.cos(z*0.2) * 1.5 + Math.sin(x*0.5 + z*0.3) * 0.5;
     pos.setY(i, h);
   }
   geo.computeVertexNormals();
@@ -3176,11 +3631,8 @@ function toggleSculptMode() {
   if (sculptMode) { foliageMode = false; splineMode = false; }
   logSys('Sculpt: ' + (sculptMode?'ON':'OFF'));
   buildToolsPanel();
-  if (sculptMode) {
-    renderer.domElement.addEventListener('pointerdown', sculptHandler);
-  } else {
-    renderer.domElement.removeEventListener('pointerdown', sculptHandler);
-  }
+  if (sculptMode) renderer.domElement.addEventListener('pointerdown', sculptHandler);
+  else renderer.domElement.removeEventListener('pointerdown', sculptHandler);
 }
 
 function sculptHandler(e) {
@@ -3192,24 +3644,16 @@ function sculptHandler(e) {
   raycaster.setFromCamera(pointer2, camera);
   const hits = raycaster.intersectObject(terrainMesh);
   if (!hits.length) return;
-  const hit = hits[0];
-  const local = hit.point.clone();
+  const local = hits[0].point.clone();
   terrainMesh.worldToLocal(local);
   const geo = terrainMesh.geometry;
   const pos = geo.attributes.position;
   const brushSize = 3;
   const strength = e.button === 2 ? -0.3 : 0.3;
-  const idx = geo.index.array;
-  const verts = new Set();
-  for (let i = 0; i < idx.length; i++) verts.add(idx[i]);
-  verts.forEach(i => {
-    const vx = pos.getX(i), vz = pos.getZ(i);
-    const d = Math.hypot(vx - local.x, vz - local.z);
-    if (d < brushSize) {
-      const falloff = 1 - d / brushSize;
-      pos.setY(i, pos.getY(i) + strength * falloff);
-    }
-  });
+  for (let i = 0; i < pos.count; i++) {
+    const d = Math.hypot(pos.getX(i) - local.x, pos.getZ(i) - local.z);
+    if (d < brushSize) pos.setY(i, pos.getY(i) + strength * (1 - d / brushSize));
+  }
   pos.needsUpdate = true;
   geo.computeVertexNormals();
 }
@@ -3245,11 +3689,8 @@ function toggleSplineMode() {
   if (splineMode) { sculptMode = false; foliageMode = false; splinePoints = []; }
   logSys('Spline: ' + (splineMode?'ON':'OFF'));
   buildToolsPanel();
-  if (splineMode) {
-    renderer.domElement.addEventListener('pointerdown', splineHandler);
-  } else {
-    renderer.domElement.removeEventListener('pointerdown', splineHandler);
-  }
+  if (splineMode) renderer.domElement.addEventListener('pointerdown', splineHandler);
+  else renderer.domElement.removeEventListener('pointerdown', splineHandler);
 }
 
 function splineHandler(e) {
@@ -3260,13 +3701,11 @@ function splineHandler(e) {
   raycaster.setFromCamera(pointer2, camera);
   const hits = raycaster.intersectObjects([groundMesh, ...objects.filter(o => o !== splineObj)], true);
   if (!hits.length) return;
-  const p = hits[0].point.clone();
-  splinePoints.push(p);
+  splinePoints.push(hits[0].point.clone());
   if (splinePoints.length >= 2) {
     if (splineObj) scene.remove(splineObj);
     const curve = new THREE.CatmullRomCurve3(splinePoints);
-    const points = curve.getPoints(50);
-    const geo = new THREE.BufferGeometry().setFromPoints(points);
+    const geo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(40));
     const mat = new THREE.LineBasicMaterial({ color: 0xffaa00, linewidth: 2 });
     splineObj = new THREE.Line(geo, mat);
     splineObj.name = 'Spline.' + (objects.length+1);
@@ -3285,39 +3724,50 @@ function splineHandler(e) {
 }
 
 // ═══════════════════════════════════════════════════════════
-// ═══ PACK 5: MOTOR (Export, WebXR) ═══
+// ═══ PACK 5: MOTOR (Guardado real, Export, WebXR) ═══
 // ═══════════════════════════════════════════════════════════
 function buildEnginePanel() {
   const p = $('engine-panel');
   p.innerHTML = `
     <div class="section">
+      <div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>GUARDADO REAL</div>
+      <div class="section-body">
+        <div class="field"><label>Ranura</label>
+          <select id="enSlotSelect" style="width:120px">
+            <option value="slot_1">Ranura 1</option>
+            <option value="slot_2">Ranura 2</option>
+            <option value="slot_3">Ranura 3</option>
+          </select>
+        </div>
+        <button class="full" id="enSaveSlot">Guardar en ranura</button>
+        <button class="full" id="enLoadSlot">Cargar sin cambios</button>
+        <button class="full" id="enSaveFile">Guardar archivo (.json)</button>
+        <button class="full" id="enLoadFile">Cargar archivo (.json)</button>
+      </div>
+    </div>
+    <div class="section">
       <div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>EXPORTAR</div>
       <div class="section-body">
         <button class="full" id="enExportHTML">Exportar juego (.html)</button>
         <button class="full" id="enExportJSON">Exportar escena (.json)</button>
-        <div style="font-size:10px;color:var(--text-dim);margin-top:6px">
-          El .html incluye todo el runtime + escena embebida.
-        </div>
       </div>
     </div>
     <div class="section">
       <div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>WEBXR</div>
       <div class="section-body">
         <button class="full" id="enVR">Entrar en VR</button>
-        <div style="font-size:10px;color:var(--text-dim);margin-top:6px">
-          Requiere dispositivo compatible con WebXR.
-        </div>
-      </div>
-    </div>
-    <div class="section">
-      <div class="section-header"><span class="arrow">${svgIcon('i-chev-down',true)}</span>INFORMACIÓN</div>
-      <div class="section-body" style="font-size:10px;color:var(--text-dim);line-height:1.6">
-        <b style="color:#29d0ff">THREE 3D STUDIO ULTIMATE</b><br>
-        Packs: Rendering + Física + IA + Tools + Engine<br>
-        Total: 30+ features AAA integradas.
       </div>
     </div>
   `;
+  $('enSlotSelect').value = activeSaveSlot;
+  $('enSlotSelect').onchange = e => {
+    activeSaveSlot = e.target.value;
+    localStorage.setItem(ACTIVE_SLOT_KEY, activeSaveSlot);
+  };
+  $('enSaveSlot').onclick = () => saveSceneToStorage($('enSlotSelect').value);
+  $('enLoadSlot').onclick = () => loadSceneFromStorage($('enSlotSelect').value);
+  $('enSaveFile').onclick = saveSceneToFile;
+  $('enLoadFile').onclick = () => $('sceneFileInput').click();
   $('enExportHTML').onclick = exportGameHTML;
   $('enExportJSON').onclick = exportSceneJSON;
   $('enVR').onclick = () => {
@@ -3347,32 +3797,35 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 const data = ${dataStr};
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(data.world.background || 0x87a9c5);
-scene.fog = new THREE.Fog(0x87a9c5, 45, 180);
+scene.fog = new THREE.Fog(data.world.fogColor || 0x87a9c5, data.world.fogNear || 45, data.world.fogFar || 180);
 const camera = new THREE.PerspectiveCamera(60, innerWidth/innerHeight, 0.1, 1000);
-camera.position.set(8,7,10);
+camera.position.fromArray(data.camera?.p || [8,7,10]);
 const renderer = new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth, innerHeight);
-renderer.shadowMap.enabled = true;
+renderer.shadowMap.enabled = data.world.shadowsEnabled !== false;
 document.body.appendChild(renderer.domElement);
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.target.set(0,1,0);
-scene.add(new THREE.HemisphereLight(0xffffff, 0x566477, 1.4));
-const sun = new THREE.DirectionalLight(0xffffff, 2.5);
-sun.position.set(8,15,8); sun.castShadow = true;
+controls.target.fromArray(data.camera?.t || [0,1,0]);
+controls.update();
+scene.add(new THREE.HemisphereLight(data.world.ambientColor || 0xffffff, 0x566477, data.world.ambientIntensity ?? 1.4));
+const sun = new THREE.DirectionalLight(data.world.sunColor || 0xffffff, data.world.sunIntensity ?? 2.5);
+sun.position.set(8,15,8); sun.castShadow = data.world.shadowsEnabled !== false;
 scene.add(sun);
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(200,200), new THREE.MeshStandardMaterial({color:0x777f88}));
 ground.rotation.x = -Math.PI/2; ground.receiveShadow = true;
 scene.add(ground);
 data.objects.forEach(d => {
+  if (d.light) return;
   let geo;
   if (d.prim === 'cube') geo = new THREE.BoxGeometry(2,2,2);
-  else if (d.prim === 'sphere') geo = new THREE.SphereGeometry(1,32,24);
+  else if (d.prim === 'sphere') geo = new THREE.SphereGeometry(1,24,18);
   else geo = new THREE.BoxGeometry(1,1,1);
   const mat = new THREE.MeshStandardMaterial({color: d.color || 0x2585d9});
   const mesh = new THREE.Mesh(geo, mat);
   mesh.position.fromArray(d.p);
   mesh.rotation.set(d.r[0], d.r[1], d.r[2]);
   mesh.scale.fromArray(d.s);
+  mesh.visible = d.vis !== false;
   scene.add(mesh);
 });
 function animate() { requestAnimationFrame(animate); controls.update(); renderer.render(scene, camera); }
@@ -3389,21 +3842,21 @@ window.addEventListener('resize', () => {
 // ═══════════════════════════════════════════════════════════
 // CHECKPOINT
 // ═══════════════════════════════════════════════════════════
-function createCheckpoint(pos = new V3(0,1,0)) {
+function createCheckpoint(pos = new V3(0,1,0), opts = {}) {
   const ring = new THREE.Mesh(
-    new THREE.TorusGeometry(1.5, 0.15, 12, 32),
+    new THREE.TorusGeometry(1.5, 0.15, 12, 24),
     new THREE.MeshBasicMaterial({ color:0x29d0ff, transparent:true, opacity:0.7 })
   );
   ring.rotation.x = -Math.PI/2;
   ring.position.copy(pos);
-  ring.name = 'Checkpoint.' + (objects.length+1);
+  ring.name = opts.name || ('Checkpoint.' + (objects.length+1));
   ring.userData.isCheckpoint = true;
   ring.userData.noCollision = true;
-  ring.userData.checkpointRadius = 1.5;
+  ring.userData.checkpointRadius = opts.radius ?? 1.5;
   ring.userData.physics = { enabled:false, mass:1, useGravity:false, velocity:new V3() };
   scene.add(ring);
-  registerObject(ring);
-  selectObject(ring);
+  registerObject(ring, { skipRender: opts.skipRender });
+  if (!opts.silentSelect) selectObject(ring);
   return ring;
 }
 
@@ -3412,10 +3865,13 @@ function createCheckpoint(pos = new V3(0,1,0)) {
 // ═══════════════════════════════════════════════════════════
 window.addEventListener('beforeunload', () => {
   if (objects.length > 0 && !isPlaying) {
-    try { localStorage.setItem('t3ds_scene', JSON.stringify(serializeScene())); } catch(err) {}
+    try {
+      const payload = JSON.stringify(serializeScene());
+      localStorage.setItem(getSlotStorageKey(activeSaveSlot), payload);
+      localStorage.setItem('t3ds_scene', payload);
+    } catch(err) {}
   }
 });
-
 </script>
 </body>
 </html>
