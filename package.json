@@ -1,0 +1,10 @@
+{
+  "name": "godot4web",
+  "version": "4.4.0",
+  "description": "Reimplementación web completa de Godot 4",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "puppeteer-core": "^26.1.0"
+  }
+}
